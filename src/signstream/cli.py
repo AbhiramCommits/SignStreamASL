@@ -306,9 +306,19 @@ def _cmd_export_onnx(args: argparse.Namespace) -> int:
 
 
 def _cmd_bench(args: argparse.Namespace) -> int:
+    from pathlib import Path
 
-    from signstream.bench.latency import benchmark_latency
+    from signstream.bench.latency import benchmark_latency, benchmark_video
 
+    if args.video:
+        payload = benchmark_video(
+            args.video, args.checkpoint, args.onnx, max_frames=args.max_frames
+        )
+        text = json.dumps(payload, indent=2)
+        if args.out:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
     sizes = [int(item) for item in args.batch_sizes.split(",") if item.strip()]
     result = benchmark_latency(args.checkpoint, args.onnx, batch_sizes=sizes)
     print(json.dumps(result["results"], indent=2, sort_keys=True))
@@ -401,6 +411,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     bench.add_argument("--onnx", default="artifacts/onnx/pose_transformer.onnx")
     bench.add_argument("--batch-sizes", default="1,8,32")
+    bench.add_argument("--video", help="time every stage of live decoding on this video")
+    bench.add_argument("--max-frames", type=int, default=900)
+    bench.add_argument("--out", help="with --video: also write the JSON here")
     bench.set_defaults(func=_cmd_bench)
 
     regress = subparsers.add_parser("regress", help="Run the gold-set regression gate")

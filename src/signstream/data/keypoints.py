@@ -186,6 +186,18 @@ def resample_sequence(seq: np.ndarray, target_len: int = DEFAULT_SEQUENCE_LENGTH
     return output.reshape(target_len, LANDMARK_COUNT, 3)
 
 
+def resample_fps(seq: np.ndarray, source_fps: float, target_fps: float) -> np.ndarray:
+    """Resample to ``target_fps`` so a window spans the time the model was trained on."""
+    array = _as_float_sequence(seq)
+    target_len = max(1, round(array.shape[0] * target_fps / source_fps))
+    return array if target_len == array.shape[0] else resample_sequence(array, target_len)
+
+
+def valid_fps(fps: float, fallback: float = 30.0) -> float:
+    """Some containers report 0 or their time base (1000) as the frame rate."""
+    return float(fps) if np.isfinite(fps) and 1.0 <= fps <= 240.0 else fallback
+
+
 def sequence_descriptor(seq: np.ndarray, length: int = 16) -> np.ndarray:
     """Return a compact, L2-normalized descriptor for deduplication."""
     sampled = resample_sequence(seq, length)
@@ -226,7 +238,7 @@ class MediaPipeExtractor:
         except (AttributeError, ImportError) as exc:  # pragma: no cover
             raise MissingDependencyError(
                 "This MediaPipe build does not expose mediapipe.solutions.holistic. "
-                "Install mediapipe>=0.10,<0.11 for the legacy Holistic solution, "
+                "Newer releases removed the Holistic solution: install mediapipe==0.10.21, "
                 'or use the procedural corpus path: pip install "signstream[capture]"'
             ) from exc
 
@@ -275,12 +287,19 @@ class MediaPipeExtractor:
             pose = source[list(POSE_MEDIAPIPE_INDICES)]
         return np.concatenate([left, right, pose], axis=0).astype(np.float32)
 
-    def extract(self, video_path: str | Path, *, normalize: bool = True) -> np.ndarray:
+    def extract(
+        self,
+        video_path: str | Path,
+        *,
+        normalize: bool = True,
+        target_fps: float | None = None,
+    ) -> np.ndarray:
         """Extract one normalized keypoint sequence from a video.
 
         Args:
             video_path: Path to an ``.mp4`` or ``.mov`` clip.
             normalize: Apply :func:`normalize_sequence` before returning.
+            target_fps: Resample the keypoints to this frame rate.
 
         Returns:
             Float32 array with shape ``[T, 61, 3]``.
@@ -293,6 +312,7 @@ class MediaPipeExtractor:
         if not path.exists():
             raise FileNotFoundError(f"Video not found: {path}")
         capture = self._cv2.VideoCapture(str(path))
+        fps = valid_fps(capture.get(self._cv2.CAP_PROP_FPS))
         frames: list[np.ndarray] = []
         try:
             while True:
@@ -306,6 +326,8 @@ class MediaPipeExtractor:
         if not frames:
             raise RuntimeError(f"No readable frames in {path}")
         sequence = _fill_nan_time(np.stack(frames, axis=0).astype(np.float32))
+        if target_fps is not None:
+            sequence = resample_fps(sequence, fps, target_fps)
         if normalize:
             sequence = normalize_sequence(sequence)
         return sequence.astype(np.float32, copy=False)

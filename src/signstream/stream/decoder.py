@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -215,7 +216,8 @@ class SlidingWindowDecoder:
         ``class_offset`` maps a subset-classifier's probabilities into the full
         class list. It is mostly useful for tests.
         """
-        array = np.asarray(sequence, dtype=np.float32)
+        # A hand that never appears stays NaN; training used zeros for it.
+        array = np.nan_to_num(np.asarray(sequence, dtype=np.float32), nan=0.0)
         starts = iter_windows(array, window=self.window, stride=self.stride)
         if not starts:
             return DecodeResult(
@@ -419,11 +421,10 @@ def decode_video(
     decoder: SlidingWindowDecoder,
 ) -> tuple[DecodeResult, np.ndarray]:
     """Extract MediaPipe keypoints from a video and decode gloss events."""
-    from signstream.data.keypoints import MediaPipeExtractor, normalize_sequence
+    from signstream.data.keypoints import MediaPipeExtractor
 
     with MediaPipeExtractor() as extractor:
-        sequence = extractor.extract(path)
-    sequence = normalize_sequence(sequence)
+        sequence = extractor.extract(path, target_fps=decoder.fps)
     return decoder.decode(sequence), sequence
 
 
@@ -441,13 +442,20 @@ def decode_webcam(
         raise MissingDependencyError(
             'Webcam decoding requires opencv and mediapipe: pip install "signstream[capture]"'
         ) from exc
-    from signstream.data.keypoints import MediaPipeExtractor, normalize_sequence
+    from signstream.data.keypoints import (
+        MediaPipeExtractor,
+        _fill_nan_time,
+        normalize_sequence,
+        resample_fps,
+        valid_fps,
+    )
 
     capture = cv2.VideoCapture(0)
     if not capture.isOpened():
         capture.release()
         raise RuntimeError("Could not open webcam at index 0")
     frames: list[np.ndarray] = []
+    start = time.perf_counter()
     with MediaPipeExtractor() as extractor:
         try:
             while len(frames) < max_frames:
@@ -462,5 +470,7 @@ def decode_webcam(
             cv2.destroyAllWindows()
     if not frames:
         raise RuntimeError("No webcam frames captured")
-    sequence = normalize_sequence(np.stack(frames, axis=0))
+    fps = valid_fps(len(frames) / (time.perf_counter() - start))
+    sequence = resample_fps(_fill_nan_time(np.stack(frames, axis=0)), fps, decoder.fps)
+    sequence = normalize_sequence(sequence)
     return decoder.decode(sequence), sequence

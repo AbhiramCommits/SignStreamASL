@@ -13,13 +13,13 @@ from typing import Any
 
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field, field_validator
 
 from signstream import __version__
 from signstream.config import eval_config
 from signstream.data.keypoints import (
-    MediaPipeExtractor,
     MissingDependencyError,
     normalize_sequence,
     resample_sequence,
@@ -222,41 +222,40 @@ def create_app(
         )
         return BatchPredictResponse(predictions=list(responses), batch_size=len(responses))
 
-    @application.post("/predict/video")
-    async def predict_video(file: UploadFile = File(...)) -> dict[str, Any]:
-        from signstream.stream.decoder import (
-            SlidingWindowDecoder,
-            evaluate_continuous,  # noqa: F401
-        )
+    def decode_upload(path: Path) -> dict[str, Any]:
+        from signstream.stream.decoder import SlidingWindowDecoder, decode_video
 
         config = eval_config()
+        decoder = SlidingWindowDecoder(
+            application.state.backend.predict,
+            application.state.backend.class_names,
+            window=config.window,
+            stride=config.stride,
+            ema_windows=config.ema_windows,
+            threshold=config.confidence_threshold,
+            min_duration_s=config.min_duration_s,
+            cooldown_s=config.cooldown_s,
+            fps=config.fps,
+        )
+        result, _ = decode_video(path, decoder)
+        return {
+            "events": [event.to_dict() for event in result.events],
+            "abstain_rate": result.abstain_rate,
+            "n_windows": result.n_windows,
+            "abstain_token": "<ABSTAIN>",
+        }
+
+    @application.post("/predict/video")
+    async def predict_video(file: UploadFile = File(...)) -> dict[str, Any]:
         suffix = Path(file.filename or "upload.mp4").suffix or ".mp4"
         temporary = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
         temporary_path = Path(temporary.name)
         try:
             temporary.write(await file.read())
             temporary.close()
-            with MediaPipeExtractor() as extractor:
-                sequence = extractor.extract(temporary_path)
-            decoder = SlidingWindowDecoder(
-                application.state.backend.predict,
-                application.state.backend.class_names,
-                window=config.window,
-                stride=config.stride,
-                ema_windows=config.ema_windows,
-                threshold=config.confidence_threshold,
-                min_duration_s=config.min_duration_s,
-                cooldown_s=config.cooldown_s,
-                fps=config.fps,
-            )
-            result = decoder.decode(sequence)
-            return {
-                "filename": file.filename,
-                "events": [event.to_dict() for event in result.events],
-                "abstain_rate": result.abstain_rate,
-                "n_windows": result.n_windows,
-                "abstain_token": "<ABSTAIN>",
-            }
+            # Decoding takes about as long as the clip; keep the server responsive.
+            decoded = await run_in_threadpool(decode_upload, temporary_path)
+            return {"filename": file.filename, **decoded}
         except MissingDependencyError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except Exception as exc:  # noqa: BLE001
