@@ -25,7 +25,11 @@ def random_stratified_split(
     *,
     seed: int | None = None,
 ) -> dict[str, Any]:
-    """Stratified 70/15/15 split, sampled independently within each gloss."""
+    """Stratified 70/15/15 split, sampled independently within each gloss.
+
+    The gold signers are left out, so that the gate also holds for these models.
+    """
+    records = [r for r in records if str(r["signer"]) not in set(config.gold_signers)]
     rng = np.random.default_rng(config.seed if seed is None else seed)
     by_label: dict[int, list[str]] = defaultdict(list)
     for record in records:
@@ -76,14 +80,18 @@ def signer_holdout_split(
     available = sorted({str(record["signer"]) for record in records})
     missing_test = sorted(set(config.test_signers) - set(available))
     missing_val = sorted(set(config.val_signers) - set(available))
+    missing_gold = sorted(set(config.gold_signers) - set(available))
     if missing_test:
         raise ValueError(f"Held-out test signers absent from corpus: {missing_test}")
     if missing_val:
         raise ValueError(f"Validation signers absent from corpus: {missing_val}")
+    if missing_gold:
+        raise ValueError(f"Gold signers absent from corpus: {missing_gold}")
 
     test_signers = set(config.test_signers)
     val_signers = set(config.val_signers)
-    train_signers = set(available) - test_signers - val_signers
+    gold_signers = set(config.gold_signers)
+    train_signers = set(available) - test_signers - val_signers - gold_signers
     if not train_signers:
         raise ValueError("No signers remain for training")
 
@@ -94,6 +102,7 @@ def signer_holdout_split(
     train: list[str] = []
     val: list[str] = []
     test: list[str] = []
+    gold: list[str] = []
     for record in records:
         signer = str(record["signer"])
         clip_id = str(record["clip_id"])
@@ -101,6 +110,8 @@ def signer_holdout_split(
             test.append(clip_id)
         elif signer in val_signers:
             val.append(clip_id)
+        elif signer in gold_signers:
+            gold.append(clip_id)
         else:
             assert signer in train_signers
             train.append(clip_id)
@@ -112,10 +123,12 @@ def signer_holdout_split(
         "train": sorted(train),
         "val": sorted(val),
         "test": sorted(test),
+        "gold": sorted(gold),
         "signer_lists": {
             "train": sorted(train_signers),
             "val": sorted(val_signers),
             "test": sorted(test_signers),
+            "gold": sorted(gold_signers),
         },
     }
     assert not (set(payload["signer_lists"]["train"]) & set(payload["signer_lists"]["test"]))

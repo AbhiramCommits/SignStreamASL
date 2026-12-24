@@ -9,7 +9,29 @@
   },
   "examples": [
     {
-      "events": [],
+      "events": [
+        {
+          "confidence": 0.6744,
+          "end_s": 5.067,
+          "gloss": "DAY",
+          "gloss_id": 51,
+          "start_s": 3.467
+        },
+        {
+          "confidence": 0.6075,
+          "end_s": 8.533,
+          "gloss": "PLEASE",
+          "gloss_id": 8,
+          "start_s": 6.933
+        },
+        {
+          "confidence": 0.6862,
+          "end_s": 10.4,
+          "gloss": "KNOW",
+          "gloss_id": 37,
+          "start_s": 8.8
+        }
+      ],
       "gold_glosses": [
         "LOVE",
         "NOW",
@@ -20,7 +42,22 @@
       "sentence_id": "sentence_000"
     },
     {
-      "events": [],
+      "events": [
+        {
+          "confidence": 0.6702,
+          "end_s": 2.133,
+          "gloss": "WORK",
+          "gloss_id": 26,
+          "start_s": 0.267
+        },
+        {
+          "confidence": 0.6134,
+          "end_s": 9.067,
+          "gloss": "HOT",
+          "gloss_id": 49,
+          "start_s": 7.467
+        }
+      ],
       "gold_glosses": [
         "WAIT",
         "COLD",
@@ -33,11 +70,11 @@
     {
       "events": [
         {
-          "confidence": 0.6328,
-          "end_s": 4.533,
-          "gloss": "HELLO",
-          "gloss_id": 0,
-          "start_s": 2.933
+          "confidence": 0.6719,
+          "end_s": 6.4,
+          "gloss": "HOT",
+          "gloss_id": 49,
+          "start_s": 4.8
         }
       ],
       "gold_glosses": [
@@ -51,11 +88,39 @@
     {
       "events": [
         {
-          "confidence": 0.6344,
-          "end_s": 4.0,
-          "gloss": "BAD",
-          "gloss_id": 46,
-          "start_s": 2.4
+          "confidence": 0.8408,
+          "end_s": 10.4,
+          "gloss": "SORRY",
+          "gloss_id": 9,
+          "start_s": 6.667
+        },
+        {
+          "confidence": 0.7209,
+          "end_s": 11.733,
+          "gloss": "KNOW",
+          "gloss_id": 37,
+          "start_s": 10.133
+        },
+        {
+          "confidence": 0.6435,
+          "end_s": 12.8,
+          "gloss": "TALK",
+          "gloss_id": 30,
+          "start_s": 11.2
+        },
+        {
+          "confidence": 0.6482,
+          "end_s": 14.667,
+          "gloss": "KNOW",
+          "gloss_id": 37,
+          "start_s": 12.8
+        },
+        {
+          "confidence": 0.6437,
+          "end_s": 16.4,
+          "gloss": "LEARN",
+          "gloss_id": 5,
+          "start_s": 14.8
         }
       ],
       "gold_glosses": [
@@ -73,11 +138,32 @@
     {
       "events": [
         {
-          "confidence": 0.6697,
+          "confidence": 0.7224,
           "end_s": 2.667,
           "gloss": "EVENING",
           "gloss_id": 57,
           "start_s": 1.067
+        },
+        {
+          "confidence": 0.7239,
+          "end_s": 3.467,
+          "gloss": "BROTHER",
+          "gloss_id": 22,
+          "start_s": 1.867
+        },
+        {
+          "confidence": 0.6545,
+          "end_s": 5.067,
+          "gloss": "TIME",
+          "gloss_id": 53,
+          "start_s": 3.467
+        },
+        {
+          "confidence": 0.6421,
+          "end_s": 6.667,
+          "gloss": "STOP",
+          "gloss_id": 34,
+          "start_s": 4.8
         }
       ],
       "gold_glosses": [
@@ -91,78 +177,78 @@
   ],
   "n_sentences": 150,
   "primary": {
-    "abstain_rate": 0.9546351016039943,
-    "f1": 0.19796484736355227,
-    "gloss_error_rate": 0.8777533039647577,
+    "abstain_rate": 0.8694993318965012,
+    "f1": 0.3635057471264368,
+    "gloss_error_rate": 0.7422907488986784,
     "gold_events": 908,
-    "matches": 107,
-    "mean_events_per_sentence": 1.1533333333333333,
-    "precision": 0.6184971098265896,
-    "predicted_events": 173,
-    "recall": 0.11784140969162996,
+    "matches": 253,
+    "mean_events_per_sentence": 3.2266666666666666,
+    "precision": 0.5227272727272727,
+    "predicted_events": 484,
+    "recall": 0.2786343612334802,
     "threshold": 0.6
   },
   "primary_threshold": 0.6,
   "split": "signer_holdout",
   "threshold_sweep": [
     {
-      "abstain_rate": 0.5007795320857387,
-      "f1": 0.4339300937766411,
-      "gloss_error_rate": 1.050660792951542,
+      "abstain_rate": 0.31408074340847447,
+      "f1": 0.4217162872154116,
+      "gloss_error_rate": 1.4592511013215859,
       "gold_events": 908,
-      "matches": 509,
-      "mean_events_per_sentence": 9.586666666666666,
-      "precision": 0.35396383866481224,
-      "predicted_events": 1438,
-      "recall": 0.5605726872246696,
+      "matches": 602,
+      "mean_events_per_sentence": 12.98,
+      "precision": 0.3091936312275295,
+      "predicted_events": 1947,
+      "recall": 0.6629955947136564,
       "threshold": 0.3
     },
     {
-      "abstain_rate": 0.886458146611471,
-      "f1": 0.34142640364188165,
-      "gloss_error_rate": 0.763215859030837,
+      "abstain_rate": 0.7576410681231558,
+      "f1": 0.42963813900057435,
+      "gloss_error_rate": 0.7191629955947136,
       "gold_events": 908,
-      "matches": 225,
-      "mean_events_per_sentence": 2.7333333333333334,
-      "precision": 0.5487804878048781,
-      "predicted_events": 410,
-      "recall": 0.24779735682819384,
+      "matches": 374,
+      "mean_events_per_sentence": 5.553333333333334,
+      "precision": 0.4489795918367347,
+      "predicted_events": 833,
+      "recall": 0.4118942731277533,
       "threshold": 0.5
     },
     {
-      "abstain_rate": 0.9546351016039943,
-      "f1": 0.19796484736355227,
-      "gloss_error_rate": 0.8777533039647577,
+      "abstain_rate": 0.8694993318965012,
+      "f1": 0.3635057471264368,
+      "gloss_error_rate": 0.7422907488986784,
       "gold_events": 908,
-      "matches": 107,
-      "mean_events_per_sentence": 1.1533333333333333,
-      "precision": 0.6184971098265896,
-      "predicted_events": 173,
-      "recall": 0.11784140969162996,
+      "matches": 253,
+      "mean_events_per_sentence": 3.2266666666666666,
+      "precision": 0.5227272727272727,
+      "predicted_events": 484,
+      "recall": 0.2786343612334802,
       "threshold": 0.6
     },
     {
-      "abstain_rate": 0.98625274671272,
-      "f1": 0.05445026178010472,
-      "gloss_error_rate": 0.9658590308370044,
+      "abstain_rate": 0.9412313229385321,
+      "f1": 0.21587867975022304,
+      "gloss_error_rate": 0.8601321585903083,
       "gold_events": 908,
-      "matches": 26,
-      "mean_events_per_sentence": 0.31333333333333335,
-      "precision": 0.5531914893617021,
-      "predicted_events": 47,
-      "recall": 0.028634361233480177,
+      "matches": 121,
+      "mean_events_per_sentence": 1.42,
+      "precision": 0.568075117370892,
+      "predicted_events": 213,
+      "recall": 0.13325991189427314,
       "threshold": 0.7
     },
     {
-      "abstain_rate": 0.9974009174820025,
-      "f1": 0.017429193899782137,
-      "gloss_error_rate": 0.9889867841409692,
+      "abstain_rate": 0.9774921664572264,
+      "f1": 0.0856269113149847,
+      "gloss_error_rate": 0.9460352422907489,
       "gold_events": 908,
-      "matches": 8,
-      "mean_events_per_sentence": 0.06666666666666667,
-      "precision": 0.8,
-      "predicted_events": 10,
-      "recall": 0.00881057268722467,
+      "matches": 42,
+      "mean_events_per_sentence": 0.4866666666666667,
+      "precision": 0.5753424657534246,
+      "predicted_events": 73,
+      "recall": 0.046255506607929514,
       "threshold": 0.8
     }
   ],

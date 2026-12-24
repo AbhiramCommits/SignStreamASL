@@ -167,6 +167,7 @@ def train_model(
     train_fraction: float = 1.0,
     checkpoint_name: str | None = None,
     run_name: str | None = None,
+    report_name: str | None = None,
     compute_test: bool = False,
     progress: bool = True,
     enable_mlflow: bool = True,
@@ -182,6 +183,7 @@ def train_model(
         train_fraction: Stratified fraction of training labels to use.
         checkpoint_name: Optional output checkpoint filename.
         run_name: Optional tracking run name.
+        report_name: Optional report filename without its suffix.
         compute_test: Evaluate the test partition after training.
         progress: Log epoch summaries.
 
@@ -398,7 +400,9 @@ def train_model(
             if test_loader is not None:
                 report["test"] = evaluate_logits(model, test_loader, criterion, device)
 
-        report_path = Path(config.reports_dir) / f"train_{model_name}_{split}.json"
+        report_path = Path(config.reports_dir) / (
+            f"{report_name or f'train_{model_name}_{split}'}.json"
+        )
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
         (run_dir / "report.json").write_text(
@@ -417,86 +421,115 @@ def train_model(
         tracker.end_run()
 
 
-def run_label_budget(config: ModelConfig) -> dict[str, Any]:
-    """Retrain the transformer across the configured label fractions.
+def summarize_label_budget(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Mean and sample standard deviation over the seeds of each label fraction."""
+    points: list[dict[str, Any]] = []
+    for fraction in sorted({float(run["label_fraction"]) for run in runs}):
+        group = [run for run in runs if float(run["label_fraction"]) == fraction]
+        point: dict[str, Any] = {
+            "label_fraction": fraction,
+            "labels": group[0]["labels"],
+            "seeds": len(group),
+            "stopped_early": sum(bool(run["stopped_early"]) for run in group),
+        }
+        for metric in ("test_top1", "test_top5"):
+            values = np.asarray([run[metric] for run in group], dtype=np.float64)
+            point[f"{metric}_mean"] = float(values.mean())
+            point[f"{metric}_std"] = float(values.std(ddof=1)) if len(values) > 1 else None
+        points.append(point)
+    return points
 
-    Results are checkpointed after each fraction so an interrupted study can
-    resume without retraining completed points.
+
+def run_label_budget(config: ModelConfig) -> dict[str, Any]:
+    """Retrain the transformer on each fraction of the labels, with several seeds.
+
+    Every run has the same epoch limit and early-stopping rule, so the fractions
+    differ only in their labels. Finished runs are kept, so that an interrupted
+    study can go on; they are dropped when the data or the settings change.
     """
+    from signstream.config import data_config
+
     if config.seq_len != 48:
         raise ValueError("Label-budget study expects 48-frame sequences")
     reports = Path(config.reports_dir)
     reports.mkdir(parents=True, exist_ok=True)
-    partial_path = reports / "label_budget_partial.json"
-    existing: dict[float, dict[str, Any]] = {}
-    if partial_path.exists():
-        try:
-            previous = json.loads(partial_path.read_text(encoding="utf-8"))
-            existing = {
-                float(point["label_fraction"]): point for point in previous.get("points", [])
-            }
-        except (json.JSONDecodeError, KeyError, TypeError):
-            existing = {}
-
-    points: list[dict[str, Any]] = []
-    for fraction, epochs in zip(
-        config.label_budget_fractions, config.label_budget_epochs, strict=True
-    ):
-        if fraction in existing:
-            LOGGER.info("Reusing completed label-budget point at %.0f%%", fraction * 100)
-            points.append(existing[fraction])
-            continue
-        LOGGER.info("Label budget %.0f%% (%d epochs)", fraction * 100, epochs)
-        result = train_model(
-            config,
-            model_name="pose_transformer",
-            split="signer_holdout",
-            epochs=epochs,
-            seed=config.label_budget_seed,
-            train_fraction=fraction,
-            run_name=f"label_budget_{int(fraction * 100):03d}",
-            checkpoint_name=f"label_budget_{int(fraction * 100):03d}.pt",
-            compute_test=True,
-            progress=False,
-            enable_mlflow=False,
-        )
-        test_metrics = result.get("test", {})
-        point = {
-            "label_fraction": fraction,
-            "labels": result["train_examples"],
-            "epochs": epochs,
-            "test_top1": float(test_metrics.get("top1", 0.0)),
-            "test_top5": float(test_metrics.get("top5", 0.0)),
-            "checkpoint": result["checkpoint"],
-        }
-        points.append(point)
-        partial = {
-            "model": "pose_transformer",
-            "split": "signer_holdout",
-            "seed": config.label_budget_seed,
-            "points": points,
-        }
-        partial_path.write_text(json.dumps(partial, indent=2, sort_keys=True), encoding="utf-8")
-
-    payload = {
+    data_cfg = data_config()
+    manifest = load_manifest(Path(data_cfg.data_dir) / f"manifest_{data_cfg.manifest_version}.json")
+    header = {
         "model": "pose_transformer",
         "split": "signer_holdout",
-        "seed": config.label_budget_seed,
-        "points": points,
+        "manifest_hash": manifest["dataset_manifest_hash"],
+        "config": config.to_dict(),
     }
+    partial_path = reports / "label_budget_partial.json"
+    runs: list[dict[str, Any]] = []
+    if partial_path.exists():
+        previous = json.loads(partial_path.read_text(encoding="utf-8"))
+        if {key: previous.get(key) for key in header} == header:
+            runs = previous["runs"]
+    done = {(float(run["label_fraction"]), int(run["seed"])) for run in runs}
+
+    for fraction in config.label_budget_fractions:
+        for seed in config.label_budget_seeds:
+            if (float(fraction), int(seed)) in done:
+                continue
+            LOGGER.info("Label budget %.0f%%, seed %d", fraction * 100, seed)
+            name = f"label_budget_{int(round(fraction * 100)):03d}_seed{seed}"
+            result = train_model(
+                config,
+                model_name="pose_transformer",
+                split="signer_holdout",
+                epochs=config.label_budget_epochs,
+                seed=seed,
+                train_fraction=fraction,
+                run_name=name,
+                checkpoint_name=f"{name}.pt",
+                report_name=name,
+                compute_test=True,
+                progress=False,
+                enable_mlflow=False,
+            )
+            runs.append(
+                {
+                    "label_fraction": float(fraction),
+                    "seed": int(seed),
+                    "labels": result["train_examples"],
+                    "epochs_run": len(result["history"]),
+                    "best_epoch": result["best_epoch"],
+                    "stopped_early": len(result["history"]) < config.label_budget_epochs,
+                    "val_top1": float(result["best_val"]["val_top1"]),
+                    "test_top1": float(result["test"]["top1"]),
+                    "test_top5": float(result["test"]["top5"]),
+                }
+            )
+            partial_path.write_text(
+                json.dumps({**header, "runs": runs}, indent=2, sort_keys=True), encoding="utf-8"
+            )
+
+    payload = {**header, "runs": runs, "points": summarize_label_budget(runs)}
     (reports / "label_budget.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
     )
+    partial_path.unlink(missing_ok=True)
+
+    def cell(point: dict[str, Any], metric: str) -> str:
+        std = point[f"{metric}_std"]
+        return f"{point[f'{metric}_mean']:.3f}" + ("" if std is None else f" ± {std:.3f}")
+
     lines = [
         "# Label-Budget Study",
         "",
-        "| Label fraction | Training clips | Epochs | Test top-1 | Test top-5 |",
-        "|---:|---:|---:|---:|---:|",
+        f"At most {config.label_budget_epochs} epochs for every run, stopping after "
+        f"{config.patience} epochs without a better validation top-1. "
+        "Mean ± standard deviation over the seeds.",
+        "",
+        "| Label fraction | Training clips | Seeds | Stopped early | Test top-1 | Test top-5 |",
+        "|---:|---:|---:|---:|---:|---:|",
     ]
-    for point in points:
+    for point in payload["points"]:
         lines.append(
-            f"| {point['label_fraction'] * 100:.0f}% | {point['labels']} | {point['epochs']} | "
-            f"{point['test_top1']:.3f} | {point['test_top5']:.3f} |"
+            f"| {point['label_fraction'] * 100:.0f}% | {point['labels']} | {point['seeds']} | "
+            f"{point['stopped_early']} | {cell(point, 'test_top1')} | {cell(point, 'test_top5')} |"
         )
     (reports / "label_budget.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload

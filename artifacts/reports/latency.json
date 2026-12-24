@@ -9,75 +9,72 @@
     "cpu_count": 8,
     "machine": "arm64",
     "numpy_version": "1.26.4",
-    "platform": "macOS-27.2-arm64-arm-64bit",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
     "processor": "arm",
     "torch_threads": 4,
-    "torch_version": "2.15.0"
+    "torch_version": "2.16.0"
   },
   "onnx_path": "artifacts/onnx/pose_transformer.onnx",
   "results": {
     "onnx": [
       {
         "batch_size": 1,
-        "p50_ms": 1.1177500055055134,
-        "p95_ms": 2.9820892981661045,
-        "p99_ms": 4.932255230960436,
-        "per_clip_ms": 1.1177500055055134,
-        "throughput_clips_s": 894.6544353160081
+        "p50_ms": 0.6879164939164184,
+        "p95_ms": 1.1267520523688297,
+        "p99_ms": 2.050769661727822,
+        "per_clip_ms": 0.6879164939164184,
+        "throughput_clips_s": 1453.6648108360368
       },
       {
         "batch_size": 8,
-        "p50_ms": 7.501521002268419,
-        "p95_ms": 20.33645208866801,
-        "p99_ms": 29.46302476048004,
-        "per_clip_ms": 0.9376901252835523,
-        "throughput_clips_s": 1066.450390204979
+        "p50_ms": 3.3880834962474182,
+        "p95_ms": 5.502576751314337,
+        "p99_ms": 7.679025327961426,
+        "per_clip_ms": 0.4235104370309273,
+        "throughput_clips_s": 2361.216897063092
       },
       {
         "batch_size": 32,
-        "p50_ms": 24.578062497312203,
-        "p95_ms": 63.670055903639884,
-        "p99_ms": 86.96732158728986,
-        "per_clip_ms": 0.7680644530410063,
-        "throughput_clips_s": 1301.9740674635946
+        "p50_ms": 11.80674949864624,
+        "p95_ms": 18.23776220189757,
+        "p99_ms": 25.05097075292722,
+        "per_clip_ms": 0.368960921832695,
+        "throughput_clips_s": 2710.314130376791
       }
     ],
     "streaming": {
       "backend": "onnx",
-      "implied_max_realtime_fps": 6639.348553985104,
-      "ms_per_window_p50": 1.204937492730096,
-      "ms_per_window_p95": 6.051216054765975,
-      "realtime_viable_at_30fps": true,
+      "ms_per_window_p50": 0.690020497131627,
+      "ms_per_window_p95": 1.3427166981273335,
       "required_windows_per_second_at_30fps": 3.75,
       "stride_frames": 8,
-      "webcam_requirement_fps": 30.0,
       "window_frames": 48,
-      "windows_per_second": 829.918569248138
+      "windows_per_second": 1449.232311441383
     },
     "torch": [
       {
         "batch_size": 1,
-        "p50_ms": 1.9380830053705722,
-        "p95_ms": 2.3244669966516085,
-        "p99_ms": 2.554034999920982,
-        "per_clip_ms": 1.9380830053705722,
-        "throughput_clips_s": 515.9737726552091
+        "p50_ms": 0.7142499962355942,
+        "p95_ms": 0.7612562505528332,
+        "p99_ms": 0.8290304070396814,
+        "per_clip_ms": 0.7142499962355942,
+        "throughput_clips_s": 1400.0700108791484
       },
       {
         "batch_size": 8,
-        "p50_ms": 4.375791002530605,
-        "p95_ms": 4.945677705109119,
-        "p99_ms": 5.675363243353782,
-        "per_clip_ms": 0.5469738753163256,
-        "throughput_clips_s": 1828.2408815625438
+        "p50_ms": 1.9343955063959584,
+        "p95_ms": 2.0683273985923734,
+        "p99_ms": 2.4349338411411696,
+        "per_clip_ms": 0.2417994382994948,
+        "throughput_clips_s": 4135.658904059949
       },
       {
         "batch_size": 32,
-        "p50_ms": 23.506312500103377,
-        "p95_ms": 27.804345852200644,
-        "p99_ms": 33.35046715976202,
-        "per_clip_ms": 0.7345722656282305,
-        "throughput_clips_s": 1361.336449511563
+        "p50_ms": 4.892166500212625,
+        "p95_ms": 5.348487494484289,
+        "p99_ms": 5.74804101634072,
+        "per_clip_ms": 0.15288020313164452,
+        "throughput_clips_s": 6541.069278531139
       }
     ]
   },

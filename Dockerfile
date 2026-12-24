@@ -8,7 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN python -m pip install --upgrade pip && python -m pip install .
+# The CPU build of PyTorch avoids several GB of unused GPU libraries.
+RUN python -m pip install --upgrade pip && \
+    python -m pip install torch --index-url https://download.pytorch.org/whl/cpu && \
+    python -m pip install .
 COPY configs ./configs
 COPY eval ./eval
 RUN mkdir -p artifacts/checkpoints artifacts/onnx && \

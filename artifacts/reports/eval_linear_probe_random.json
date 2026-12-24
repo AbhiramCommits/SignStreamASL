@@ -89,19 +89,19 @@
   "confusion_matrix_csv": "artifacts/reports/confusion_linear_probe_random.csv",
   "fairness": {
     "abstain_threshold": 0.6,
-    "best_signer": "S09",
-    "fairness_gap": 0.33410032213529683,
+    "best_signer": "S01",
+    "fairness_gap": 0.2680555555555556,
     "handedness": {
       "left-dominant": {
-        "n": 79,
+        "n": 100,
         "signers": [
           "S04",
           "S13"
         ],
-        "top1": 0.810126582278481
+        "top1": 0.76
       },
       "right-dominant": {
-        "n": 627,
+        "n": 513,
         "signers": [
           "S01",
           "S02",
@@ -111,164 +111,142 @@
           "S07",
           "S08",
           "S09",
-          "S10",
-          "S11",
           "S12",
           "S14"
         ],
-        "top1": 0.8755980861244019
+        "top1": 0.8557504873294347
       }
     },
-    "handedness_gap": 0.06547150384592093,
-    "high_low_top1_gap": 0.21309913481782006,
-    "mean_abstain_rate": 0.18906705830856402,
+    "handedness_gap": 0.0957504873294347,
+    "high_low_top1_gap": 0.14051144933497872,
+    "mean_abstain_rate": 0.21229208560050247,
     "per_signer": [
       {
-        "abstain_rate": 0.10416666666666667,
+        "abstain_rate": 0.08888888888888889,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8653488159179688,
-        "n": 48,
+        "mean_confidence": 0.8910620212554932,
+        "n": 45,
         "quality_tier": "HIGH",
         "signer": "S01",
-        "top1": 0.8958333333333334,
+        "top1": 0.9555555555555556,
         "top5": 1.0
       },
       {
-        "abstain_rate": 0.16071428571428573,
+        "abstain_rate": 0.20833333333333334,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8403086066246033,
-        "n": 56,
+        "mean_confidence": 0.7923674583435059,
+        "n": 48,
         "quality_tier": "HIGH",
         "signer": "S02",
-        "top1": 0.9107142857142857,
+        "top1": 0.7916666666666666,
         "top5": 1.0
       },
       {
-        "abstain_rate": 0.1509433962264151,
+        "abstain_rate": 0.12,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8251612782478333,
-        "n": 53,
-        "quality_tier": "HIGH",
-        "signer": "S03",
-        "top1": 0.8867924528301887,
-        "top5": 1.0
-      },
-      {
-        "abstain_rate": 0.19047619047619047,
-        "handedness": "left-dominant",
-        "mean_confidence": 0.7985316514968872,
-        "n": 42,
-        "quality_tier": "HIGH",
-        "signer": "S04",
-        "top1": 0.7380952380952381,
-        "top5": 0.9761904761904762
-      },
-      {
-        "abstain_rate": 0.2,
-        "handedness": "right-dominant",
-        "mean_confidence": 0.8040014505386353,
-        "n": 55,
-        "quality_tier": "HIGH",
-        "signer": "S05",
-        "top1": 0.9090909090909091,
-        "top5": 1.0
-      },
-      {
-        "abstain_rate": 0.2,
-        "handedness": "right-dominant",
-        "mean_confidence": 0.7992125153541565,
+        "mean_confidence": 0.8447385430335999,
         "n": 50,
         "quality_tier": "HIGH",
-        "signer": "S06",
-        "top1": 0.88,
+        "signer": "S03",
+        "top1": 0.9,
         "top5": 1.0
       },
       {
-        "abstain_rate": 0.05172413793103448,
-        "handedness": "right-dominant",
-        "mean_confidence": 0.8768205046653748,
-        "n": 58,
+        "abstain_rate": 0.2708333333333333,
+        "handedness": "left-dominant",
+        "mean_confidence": 0.7776164412498474,
+        "n": 48,
         "quality_tier": "HIGH",
-        "signer": "S07",
-        "top1": 0.9655172413793104,
-        "top5": 1.0
+        "signer": "S04",
+        "top1": 0.6875,
+        "top5": 0.9375
       },
       {
         "abstain_rate": 0.16981132075471697,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8030234575271606,
+        "mean_confidence": 0.8168951869010925,
         "n": 53,
+        "quality_tier": "HIGH",
+        "signer": "S05",
+        "top1": 0.8679245283018868,
+        "top5": 1.0
+      },
+      {
+        "abstain_rate": 0.23529411764705882,
+        "handedness": "right-dominant",
+        "mean_confidence": 0.7643350958824158,
+        "n": 51,
+        "quality_tier": "HIGH",
+        "signer": "S06",
+        "top1": 0.7647058823529411,
+        "top5": 0.9607843137254902
+      },
+      {
+        "abstain_rate": 0.13793103448275862,
+        "handedness": "right-dominant",
+        "mean_confidence": 0.8312333226203918,
+        "n": 58,
+        "quality_tier": "HIGH",
+        "signer": "S07",
+        "top1": 0.9137931034482759,
+        "top5": 1.0
+      },
+      {
+        "abstain_rate": 0.3,
+        "handedness": "right-dominant",
+        "mean_confidence": 0.7540381550788879,
+        "n": 50,
         "quality_tier": "HIGH",
         "signer": "S08",
-        "top1": 0.9245283018867925,
-        "top5": 1.0
+        "top1": 0.8,
+        "top5": 0.98
       },
       {
-        "abstain_rate": 0.12195121951219512,
+        "abstain_rate": 0.12727272727272726,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8636874556541443,
-        "n": 41,
+        "mean_confidence": 0.8529989123344421,
+        "n": 55,
         "quality_tier": "HIGH",
         "signer": "S09",
-        "top1": 0.975609756097561,
-        "top5": 1.0
+        "top1": 0.9090909090909091,
+        "top5": 0.9818181818181818
       },
       {
-        "abstain_rate": 0.17857142857142858,
+        "abstain_rate": 0.36538461538461536,
         "handedness": "right-dominant",
-        "mean_confidence": 0.821996808052063,
-        "n": 56,
-        "quality_tier": "HIGH",
-        "signer": "S10",
-        "top1": 0.9107142857142857,
-        "top5": 0.9821428571428571
-      },
-      {
-        "abstain_rate": 0.33962264150943394,
-        "handedness": "right-dominant",
-        "mean_confidence": 0.7279735207557678,
-        "n": 53,
-        "quality_tier": "LOW",
-        "signer": "S11",
-        "top1": 0.6415094339622641,
-        "top5": 0.9811320754716981
-      },
-      {
-        "abstain_rate": 0.2857142857142857,
-        "handedness": "right-dominant",
-        "mean_confidence": 0.7662123441696167,
-        "n": 56,
+        "mean_confidence": 0.7114692330360413,
+        "n": 52,
         "quality_tier": "LOW",
         "signer": "S12",
-        "top1": 0.7321428571428571,
-        "top5": 0.9642857142857143
+        "top1": 0.7115384615384616,
+        "top5": 0.9230769230769231
       },
       {
-        "abstain_rate": 0.24324324324324326,
+        "abstain_rate": 0.28846153846153844,
         "handedness": "left-dominant",
-        "mean_confidence": 0.7687466740608215,
-        "n": 37,
+        "mean_confidence": 0.741243302822113,
+        "n": 52,
         "quality_tier": "HIGH",
         "signer": "S13",
-        "top1": 0.8918918918918919,
-        "top5": 1.0
+        "top1": 0.8269230769230769,
+        "top5": 0.9807692307692307
       },
       {
-        "abstain_rate": 0.25,
+        "abstain_rate": 0.23529411764705882,
         "handedness": "right-dominant",
-        "mean_confidence": 0.7941897511482239,
-        "n": 48,
+        "mean_confidence": 0.7900031805038452,
+        "n": 51,
         "quality_tier": "HIGH",
         "signer": "S14",
-        "top1": 0.8958333333333334,
+        "top1": 0.9411764705882353,
         "top5": 1.0
       }
     ],
     "quality_tiers": {
       "HIGH": {
-        "max_signer_top1": 0.975609756097561,
-        "min_signer_top1": 0.7380952380952381,
-        "n": 597,
+        "max_signer_top1": 0.9555555555555556,
+        "min_signer_top1": 0.6875,
+        "n": 561,
         "signers": [
           "S01",
           "S02",
@@ -279,40 +257,38 @@
           "S07",
           "S08",
           "S09",
-          "S10",
           "S13",
           "S14"
         ],
-        "top1": 0.9011725293132329
+        "top1": 0.8520499108734403
       },
       "LOW": {
-        "max_signer_top1": 0.7321428571428571,
-        "min_signer_top1": 0.6415094339622641,
-        "n": 109,
+        "max_signer_top1": 0.7115384615384616,
+        "min_signer_top1": 0.7115384615384616,
+        "n": 52,
         "signers": [
-          "S11",
           "S12"
         ],
-        "top1": 0.6880733944954128
+        "top1": 0.7115384615384616
       }
     },
-    "worst_signer": "S11"
+    "worst_signer": "S04"
   },
   "gold_content_hash": null,
-  "manifest_hash": "af1b378a9531b50d5e83ef489532ad684ee896a83248afa99c86c9941d15224b",
+  "manifest_hash": "339b20cd97266c382267abdb4753a6af3b30a1ffeda928ecacb98ac80c5e9d7e",
   "metrics": {
-    "ece": 0.056712922795804976,
-    "macro_f1": 0.8623918573030038,
-    "micro_f1": 0.8682719546742209,
-    "n": 706,
+    "ece": 0.04458655373210033,
+    "macro_f1": 0.836926074696804,
+    "micro_f1": 0.8401305057096248,
+    "n": 613,
     "per_class": [
       {
         "class_id": 0,
-        "f1": 0.9090909090909091,
+        "f1": 0.8421052631578947,
         "gloss": "HELLO",
         "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "support": 12
+        "recall": 0.7272727272727273,
+        "support": 11
       },
       {
         "class_id": 1,
@@ -320,119 +296,119 @@
         "gloss": "THANK-YOU",
         "precision": 1.0,
         "recall": 1.0,
-        "support": 12
+        "support": 11
       },
       {
         "class_id": 2,
-        "f1": 0.47058823529411764,
+        "f1": 0.8888888888888888,
         "gloss": "HELP",
-        "precision": 0.8,
-        "recall": 0.3333333333333333,
-        "support": 12
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 10
       },
       {
         "class_id": 3,
-        "f1": 0.8148148148148148,
+        "f1": 1.0,
         "gloss": "WATER",
-        "precision": 0.6875,
+        "precision": 1.0,
         "recall": 1.0,
-        "support": 11
+        "support": 10
       },
       {
         "class_id": 4,
-        "f1": 0.9090909090909091,
+        "f1": 0.46153846153846156,
         "gloss": "NAME",
         "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "support": 12
+        "recall": 0.3,
+        "support": 10
       },
       {
         "class_id": 5,
-        "f1": 0.96,
+        "f1": 0.8695652173913043,
         "gloss": "LEARN",
-        "precision": 0.9230769230769231,
-        "recall": 1.0,
-        "support": 12
+        "precision": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "support": 11
       },
       {
         "class_id": 6,
-        "f1": 0.9523809523809523,
+        "f1": 0.9090909090909091,
         "gloss": "YES",
-        "precision": 1.0,
-        "recall": 0.9090909090909091,
-        "support": 11
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "support": 10
       },
       {
         "class_id": 7,
-        "f1": 0.8571428571428571,
+        "f1": 0.9523809523809523,
         "gloss": "NO",
-        "precision": 0.75,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 8,
-        "f1": 0.5909090909090909,
-        "gloss": "PLEASE",
-        "precision": 0.41935483870967744,
-        "recall": 1.0,
-        "support": 13
-      },
-      {
-        "class_id": 9,
-        "f1": 0.8333333333333334,
-        "gloss": "SORRY",
-        "precision": 0.7692307692307693,
+        "precision": 1.0,
         "recall": 0.9090909090909091,
         "support": 11
       },
       {
-        "class_id": 10,
-        "f1": 1.0,
-        "gloss": "MORE",
-        "precision": 1.0,
-        "recall": 1.0,
+        "class_id": 8,
+        "f1": 0.6666666666666666,
+        "gloss": "PLEASE",
+        "precision": 0.7,
+        "recall": 0.6363636363636364,
         "support": 11
+      },
+      {
+        "class_id": 9,
+        "f1": 0.7407407407407407,
+        "gloss": "SORRY",
+        "precision": 0.5882352941176471,
+        "recall": 1.0,
+        "support": 10
+      },
+      {
+        "class_id": 10,
+        "f1": 0.8695652173913043,
+        "gloss": "MORE",
+        "precision": 0.7692307692307693,
+        "recall": 1.0,
+        "support": 10
       },
       {
         "class_id": 11,
-        "f1": 1.0,
+        "f1": 0.7777777777777778,
         "gloss": "FINISH",
-        "precision": 1.0,
-        "recall": 1.0,
-        "support": 11
+        "precision": 0.875,
+        "recall": 0.7,
+        "support": 10
       },
       {
         "class_id": 12,
-        "f1": 0.8571428571428571,
+        "f1": 0.8888888888888888,
         "gloss": "EAT",
         "precision": 1.0,
-        "recall": 0.75,
-        "support": 12
+        "recall": 0.8,
+        "support": 10
       },
       {
         "class_id": 13,
-        "f1": 0.7058823529411765,
+        "f1": 0.9,
         "gloss": "DRINK",
-        "precision": 1.0,
-        "recall": 0.5454545454545454,
-        "support": 11
+        "precision": 0.9,
+        "recall": 0.9,
+        "support": 10
       },
       {
         "class_id": 14,
-        "f1": 0.96,
+        "f1": 1.0,
         "gloss": "GO",
-        "precision": 0.9230769230769231,
+        "precision": 1.0,
         "recall": 1.0,
-        "support": 12
+        "support": 10
       },
       {
         "class_id": 15,
-        "f1": 0.7058823529411765,
+        "f1": 0.9,
         "gloss": "COME",
-        "precision": 1.0,
-        "recall": 0.5454545454545454,
-        "support": 11
+        "precision": 0.9,
+        "recall": 0.9,
+        "support": 10
       },
       {
         "class_id": 16,
@@ -440,191 +416,191 @@
         "gloss": "WANT",
         "precision": 1.0,
         "recall": 1.0,
-        "support": 11
+        "support": 10
       },
       {
         "class_id": 17,
-        "f1": 1.0,
+        "f1": 0.9473684210526315,
         "gloss": "NEED",
         "precision": 1.0,
-        "recall": 1.0,
-        "support": 11
+        "recall": 0.9,
+        "support": 10
       },
       {
         "class_id": 18,
-        "f1": 0.9523809523809523,
+        "f1": 0.46153846153846156,
         "gloss": "FRIEND",
+        "precision": 1.0,
+        "recall": 0.3,
+        "support": 10
+      },
+      {
+        "class_id": 19,
+        "f1": 1.0,
+        "gloss": "FAMILY",
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 9
+      },
+      {
+        "class_id": 20,
+        "f1": 0.9090909090909091,
+        "gloss": "MOTHER",
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "support": 11
+      },
+      {
+        "class_id": 21,
+        "f1": 0.9523809523809523,
+        "gloss": "FATHER",
         "precision": 1.0,
         "recall": 0.9090909090909091,
         "support": 11
       },
       {
-        "class_id": 19,
-        "f1": 0.9230769230769231,
-        "gloss": "FAMILY",
-        "precision": 0.8571428571428571,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 20,
-        "f1": 0.8275862068965517,
-        "gloss": "MOTHER",
-        "precision": 0.7058823529411765,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 21,
-        "f1": 0.96,
-        "gloss": "FATHER",
-        "precision": 1.0,
-        "recall": 0.9230769230769231,
-        "support": 13
-      },
-      {
         "class_id": 22,
-        "f1": 0.9230769230769231,
+        "f1": 0.8421052631578947,
         "gloss": "BROTHER",
-        "precision": 0.8571428571428571,
-        "recall": 1.0,
-        "support": 12
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "support": 9
       },
       {
         "class_id": 23,
-        "f1": 1.0,
+        "f1": 0.8695652173913043,
         "gloss": "SISTER",
-        "precision": 1.0,
+        "precision": 0.7692307692307693,
         "recall": 1.0,
-        "support": 12
+        "support": 10
       },
       {
         "class_id": 24,
-        "f1": 0.7368421052631579,
+        "f1": 0.9473684210526315,
         "gloss": "HOME",
         "precision": 1.0,
-        "recall": 0.5833333333333334,
-        "support": 12
+        "recall": 0.9,
+        "support": 10
       },
       {
         "class_id": 25,
-        "f1": 0.7272727272727273,
+        "f1": 0.7777777777777778,
         "gloss": "SCHOOL",
-        "precision": 0.7272727272727273,
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "support": 9
+      },
+      {
+        "class_id": 26,
+        "f1": 0.55,
+        "gloss": "WORK",
+        "precision": 0.3793103448275862,
+        "recall": 1.0,
+        "support": 11
+      },
+      {
+        "class_id": 27,
+        "f1": 0.9523809523809523,
+        "gloss": "PLAY",
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "support": 10
+      },
+      {
+        "class_id": 28,
+        "f1": 0.8,
+        "gloss": "READ",
+        "precision": 0.8888888888888888,
         "recall": 0.7272727272727273,
         "support": 11
       },
       {
-        "class_id": 26,
-        "f1": 0.8148148148148148,
-        "gloss": "WORK",
-        "precision": 0.7333333333333333,
-        "recall": 0.9166666666666666,
-        "support": 12
-      },
-      {
-        "class_id": 27,
-        "f1": 0.96,
-        "gloss": "PLAY",
-        "precision": 0.9230769230769231,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 28,
-        "f1": 0.8333333333333334,
-        "gloss": "READ",
-        "precision": 0.8333333333333334,
-        "recall": 0.8333333333333334,
-        "support": 12
-      },
-      {
         "class_id": 29,
-        "f1": 0.7368421052631579,
+        "f1": 0.42857142857142855,
         "gloss": "WRITE",
-        "precision": 1.0,
-        "recall": 0.5833333333333334,
-        "support": 12
+        "precision": 0.75,
+        "recall": 0.3,
+        "support": 10
       },
       {
         "class_id": 30,
-        "f1": 0.7619047619047619,
+        "f1": 0.75,
         "gloss": "TALK",
-        "precision": 0.8888888888888888,
-        "recall": 0.6666666666666666,
-        "support": 12
+        "precision": 1.0,
+        "recall": 0.6,
+        "support": 10
       },
       {
         "class_id": 31,
-        "f1": 0.7142857142857143,
+        "f1": 0.6956521739130435,
         "gloss": "SEE",
-        "precision": 0.625,
-        "recall": 0.8333333333333334,
-        "support": 12
+        "precision": 0.6666666666666666,
+        "recall": 0.7272727272727273,
+        "support": 11
       },
       {
         "class_id": 32,
-        "f1": 0.9230769230769231,
+        "f1": 0.7058823529411765,
         "gloss": "LOOK",
-        "precision": 0.8571428571428571,
-        "recall": 1.0,
-        "support": 12
+        "precision": 1.0,
+        "recall": 0.5454545454545454,
+        "support": 11
       },
       {
         "class_id": 33,
-        "f1": 0.9565217391304348,
+        "f1": 0.9473684210526315,
         "gloss": "WAIT",
-        "precision": 0.9166666666666666,
-        "recall": 1.0,
-        "support": 11
+        "precision": 1.0,
+        "recall": 0.9,
+        "support": 10
       },
       {
         "class_id": 34,
-        "f1": 1.0,
-        "gloss": "STOP",
-        "precision": 1.0,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 35,
-        "f1": 0.896551724137931,
-        "gloss": "AGAIN",
-        "precision": 0.8125,
-        "recall": 1.0,
-        "support": 13
-      },
-      {
-        "class_id": 36,
-        "f1": 0.96,
-        "gloss": "UNDERSTAND",
-        "precision": 0.9230769230769231,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 37,
         "f1": 0.9166666666666666,
-        "gloss": "KNOW",
-        "precision": 0.9166666666666666,
-        "recall": 0.9166666666666666,
-        "support": 12
-      },
-      {
-        "class_id": 38,
-        "f1": 1.0,
-        "gloss": "THINK",
-        "precision": 1.0,
+        "gloss": "STOP",
+        "precision": 0.8461538461538461,
         "recall": 1.0,
         "support": 11
       },
       {
-        "class_id": 39,
-        "f1": 0.8333333333333334,
-        "gloss": "FEEL",
+        "class_id": 35,
+        "f1": 0.5714285714285714,
+        "gloss": "AGAIN",
+        "precision": 1.0,
+        "recall": 0.4,
+        "support": 10
+      },
+      {
+        "class_id": 36,
+        "f1": 0.5925925925925926,
+        "gloss": "UNDERSTAND",
+        "precision": 0.47058823529411764,
+        "recall": 0.8,
+        "support": 10
+      },
+      {
+        "class_id": 37,
+        "f1": 0.9523809523809523,
+        "gloss": "KNOW",
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11
+      },
+      {
+        "class_id": 38,
+        "f1": 0.9523809523809523,
+        "gloss": "THINK",
         "precision": 0.9090909090909091,
-        "recall": 0.7692307692307693,
-        "support": 13
+        "recall": 1.0,
+        "support": 10
+      },
+      {
+        "class_id": 39,
+        "f1": 0.8148148148148148,
+        "gloss": "FEEL",
+        "precision": 0.6875,
+        "recall": 1.0,
+        "support": 11
       },
       {
         "class_id": 40,
@@ -632,159 +608,159 @@
         "gloss": "HAPPY",
         "precision": 1.0,
         "recall": 1.0,
-        "support": 12
+        "support": 10
       },
       {
         "class_id": 41,
-        "f1": 0.16666666666666666,
+        "f1": 0.9,
         "gloss": "SAD",
-        "precision": 1.0,
-        "recall": 0.09090909090909091,
-        "support": 11
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "support": 9
       },
       {
         "class_id": 42,
-        "f1": 0.5882352941176471,
+        "f1": 0.8235294117647058,
         "gloss": "ANGRY",
         "precision": 1.0,
-        "recall": 0.4166666666666667,
-        "support": 12
+        "recall": 0.7,
+        "support": 10
       },
       {
         "class_id": 43,
-        "f1": 0.9166666666666666,
+        "f1": 0.7692307692307693,
         "gloss": "LOVE",
-        "precision": 0.8461538461538461,
+        "precision": 0.625,
         "recall": 1.0,
-        "support": 11
+        "support": 10
       },
       {
         "class_id": 44,
-        "f1": 0.9,
+        "f1": 1.0,
         "gloss": "LIKE",
         "precision": 1.0,
-        "recall": 0.8181818181818182,
-        "support": 11
+        "recall": 1.0,
+        "support": 10
       },
       {
         "class_id": 45,
-        "f1": 0.96,
+        "f1": 1.0,
         "gloss": "GOOD",
-        "precision": 0.9230769230769231,
+        "precision": 1.0,
         "recall": 1.0,
-        "support": 12
+        "support": 9
       },
       {
         "class_id": 46,
-        "f1": 0.6285714285714286,
+        "f1": 1.0,
         "gloss": "BAD",
-        "precision": 0.4583333333333333,
+        "precision": 1.0,
         "recall": 1.0,
-        "support": 11
+        "support": 9
       },
       {
         "class_id": 47,
-        "f1": 0.631578947368421,
+        "f1": 0.625,
         "gloss": "BIG",
         "precision": 1.0,
-        "recall": 0.46153846153846156,
-        "support": 13
+        "recall": 0.45454545454545453,
+        "support": 11
       },
       {
         "class_id": 48,
-        "f1": 1.0,
+        "f1": 0.8421052631578947,
         "gloss": "SMALL",
         "precision": 1.0,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 49,
-        "f1": 0.9090909090909091,
-        "gloss": "HOT",
-        "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "support": 12
-      },
-      {
-        "class_id": 50,
-        "f1": 0.8,
-        "gloss": "COLD",
-        "precision": 0.8888888888888888,
         "recall": 0.7272727272727273,
         "support": 11
       },
       {
-        "class_id": 51,
-        "f1": 0.8695652173913043,
-        "gloss": "DAY",
+        "class_id": 49,
+        "f1": 0.8888888888888888,
+        "gloss": "HOT",
         "precision": 1.0,
-        "recall": 0.7692307692307693,
-        "support": 13
+        "recall": 0.8,
+        "support": 10
+      },
+      {
+        "class_id": 50,
+        "f1": 0.46153846153846156,
+        "gloss": "COLD",
+        "precision": 1.0,
+        "recall": 0.3,
+        "support": 10
+      },
+      {
+        "class_id": 51,
+        "f1": 0.9090909090909091,
+        "gloss": "DAY",
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "support": 11
       },
       {
         "class_id": 52,
-        "f1": 0.9090909090909091,
+        "f1": 1.0,
         "gloss": "NIGHT",
         "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "support": 12
+        "recall": 1.0,
+        "support": 10
       },
       {
         "class_id": 53,
-        "f1": 0.96,
+        "f1": 0.8461538461538461,
         "gloss": "TIME",
-        "precision": 0.9230769230769231,
+        "precision": 0.7333333333333333,
         "recall": 1.0,
-        "support": 12
+        "support": 11
       },
       {
         "class_id": 54,
-        "f1": 0.8571428571428571,
+        "f1": 0.8333333333333334,
         "gloss": "NOW",
-        "precision": 0.9,
-        "recall": 0.8181818181818182,
-        "support": 11
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "support": 10
       },
       {
         "class_id": 55,
-        "f1": 0.96,
+        "f1": 1.0,
         "gloss": "LATER",
-        "precision": 0.9230769230769231,
+        "precision": 1.0,
         "recall": 1.0,
-        "support": 12
+        "support": 9
       },
       {
         "class_id": 56,
-        "f1": 1.0,
+        "f1": 0.9523809523809523,
         "gloss": "MORNING",
-        "precision": 1.0,
+        "precision": 0.9090909090909091,
         "recall": 1.0,
-        "support": 12
+        "support": 10
       },
       {
         "class_id": 57,
-        "f1": 0.9230769230769231,
+        "f1": 0.6666666666666666,
         "gloss": "EVENING",
-        "precision": 0.8571428571428571,
-        "recall": 1.0,
-        "support": 12
-      },
-      {
-        "class_id": 58,
-        "f1": 0.88,
-        "gloss": "WHERE",
-        "precision": 0.7857142857142857,
-        "recall": 1.0,
+        "precision": 0.7,
+        "recall": 0.6363636363636364,
         "support": 11
       },
       {
+        "class_id": 58,
+        "f1": 0.7407407407407407,
+        "gloss": "WHERE",
+        "precision": 0.5882352941176471,
+        "recall": 1.0,
+        "support": 10
+      },
+      {
         "class_id": 59,
-        "f1": 1.0,
+        "f1": 0.9523809523809523,
         "gloss": "WHO",
         "precision": 1.0,
-        "recall": 1.0,
-        "support": 12
+        "recall": 0.9090909090909091,
+        "support": 11
       }
     ],
     "reliability": [
@@ -797,174 +773,174 @@
       },
       {
         "accuracy": 0.0,
-        "avg_confidence": 0.0,
+        "avg_confidence": 0.13585367798805237,
         "bin": "0.1-0.2",
-        "count": 0,
-        "gap": 0.0
+        "count": 1,
+        "gap": 0.13585367798805237
       },
       {
-        "accuracy": 0.42857142857142855,
-        "avg_confidence": 0.2603066712617874,
+        "accuracy": 0.2,
+        "avg_confidence": 0.24824027121067047,
         "bin": "0.2-0.3",
-        "count": 7,
-        "gap": 0.16826475730964113
+        "count": 5,
+        "gap": 0.048240271210670455
       },
       {
-        "accuracy": 0.5142857142857142,
-        "avg_confidence": 0.3628962091037205,
+        "accuracy": 0.35294117647058826,
+        "avg_confidence": 0.351511117290048,
         "bin": "0.3-0.4",
-        "count": 35,
-        "gap": 0.15138950518199373
-      },
-      {
-        "accuracy": 0.5,
-        "avg_confidence": 0.4446076847174588,
-        "bin": "0.4-0.5",
         "count": 34,
-        "gap": 0.05539231528254118
+        "gap": 0.001430059180540233
       },
       {
-        "accuracy": 0.6491228070175439,
-        "avg_confidence": 0.5560348912289268,
+        "accuracy": 0.5777777777777777,
+        "avg_confidence": 0.454781719048818,
+        "bin": "0.4-0.5",
+        "count": 45,
+        "gap": 0.12299605872895975
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "avg_confidence": 0.5569283922513326,
         "bin": "0.5-0.6",
-        "count": 57,
-        "gap": 0.09308791578861708
+        "count": 45,
+        "gap": 0.10973827441533401
       },
       {
-        "accuracy": 0.673469387755102,
-        "avg_confidence": 0.6473485000279485,
+        "accuracy": 0.7857142857142857,
+        "avg_confidence": 0.6433756138597216,
         "bin": "0.6-0.7",
-        "count": 49,
-        "gap": 0.026120887727153486
+        "count": 42,
+        "gap": 0.14233867185456406
       },
       {
-        "accuracy": 0.8823529411764706,
-        "avg_confidence": 0.7499156208599315,
+        "accuracy": 0.8225806451612904,
+        "avg_confidence": 0.7495409384850533,
         "bin": "0.7-0.8",
-        "count": 68,
-        "gap": 0.1324373203165391
+        "count": 62,
+        "gap": 0.07303970667623705
       },
       {
-        "accuracy": 0.9504950495049505,
-        "avg_confidence": 0.8578239968507597,
+        "accuracy": 0.9213483146067416,
+        "avg_confidence": 0.8559282736831837,
         "bin": "0.8-0.9",
-        "count": 101,
-        "gap": 0.09267105265419073
+        "count": 89,
+        "gap": 0.06542004092355791
       },
       {
-        "accuracy": 0.9830985915492958,
-        "avg_confidence": 0.9641463380464366,
+        "accuracy": 0.9655172413793104,
+        "avg_confidence": 0.9658750542278948,
         "bin": "0.9-1.0",
-        "count": 355,
-        "gap": 0.01895225350285923
+        "count": 290,
+        "gap": 0.00035781284858438234
       }
     ],
-    "top1": 0.8682719546742209,
-    "top5": 0.9929178470254958,
+    "top1": 0.8401305057096248,
+    "top5": 0.9804241435562806,
     "top_confusions": [
       {
-        "count": 8,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "HELP"
-      },
-      {
         "count": 6,
-        "predicted_gloss": "BAD",
-        "true_gloss": "SAD"
-      },
-      {
-        "count": 5,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "DRINK"
-      },
-      {
-        "count": 3,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "HOME"
-      },
-      {
-        "count": 3,
-        "predicted_gloss": "BAD",
-        "true_gloss": "BIG"
-      },
-      {
-        "count": 2,
         "predicted_gloss": "WHERE",
         "true_gloss": "NAME"
       },
       {
-        "count": 2,
-        "predicted_gloss": "MOTHER",
-        "true_gloss": "COME"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "BROTHER",
-        "true_gloss": "COME"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "EVENING",
-        "true_gloss": "WRITE"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "LOVE",
-        "true_gloss": "TALK"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "SEE",
-        "true_gloss": "FEEL"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "SEE",
-        "true_gloss": "ANGRY"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "AGAIN",
-        "true_gloss": "ANGRY"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "BAD",
-        "true_gloss": "ANGRY"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "SCHOOL",
-        "true_gloss": "BIG"
-      },
-      {
-        "count": 2,
-        "predicted_gloss": "WATER",
-        "true_gloss": "HOT"
-      },
-      {
-        "count": 2,
+        "count": 6,
         "predicted_gloss": "WORK",
         "true_gloss": "COLD"
       },
       {
-        "count": 2,
-        "predicted_gloss": "SEE",
-        "true_gloss": "DAY"
+        "count": 5,
+        "predicted_gloss": "WORK",
+        "true_gloss": "BIG"
+      },
+      {
+        "count": 4,
+        "predicted_gloss": "LOVE",
+        "true_gloss": "TALK"
+      },
+      {
+        "count": 3,
+        "predicted_gloss": "TIME",
+        "true_gloss": "PLEASE"
+      },
+      {
+        "count": 3,
+        "predicted_gloss": "UNDERSTAND",
+        "true_gloss": "WRITE"
+      },
+      {
+        "count": 3,
+        "predicted_gloss": "EVENING",
+        "true_gloss": "WRITE"
+      },
+      {
+        "count": 3,
+        "predicted_gloss": "FEEL",
+        "true_gloss": "LOOK"
+      },
+      {
+        "count": 3,
+        "predicted_gloss": "SORRY",
+        "true_gloss": "SMALL"
       },
       {
         "count": 2,
-        "predicted_gloss": "WATER",
-        "true_gloss": "NIGHT"
+        "predicted_gloss": "PLEASE",
+        "true_gloss": "HELP"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "STOP",
+        "true_gloss": "FINISH"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "MORE",
+        "true_gloss": "FRIEND"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "SISTER",
+        "true_gloss": "READ"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "FEEL",
+        "true_gloss": "SEE"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "WORK",
+        "true_gloss": "AGAIN"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "UNDERSTAND",
+        "true_gloss": "AGAIN"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "WORK",
+        "true_gloss": "UNDERSTAND"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "SEE",
+        "true_gloss": "HOT"
+      },
+      {
+        "count": 2,
+        "predicted_gloss": "SORRY",
+        "true_gloss": "EVENING"
       },
       {
         "count": 1,
-        "predicted_gloss": "MOTHER",
+        "predicted_gloss": "WORK",
         "true_gloss": "HELLO"
       }
     ]
   },
   "model": "linear_probe",
-  "n_test": 706,
+  "n_test": 613,
   "split": "random"
 }

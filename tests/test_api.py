@@ -117,3 +117,39 @@ def test_micro_batcher_coalesces_concurrent_requests() -> None:
     assert len(results) == 10
     assert max(batch_sizes) > 1
     assert max(backend.batches) > 1
+
+
+def test_server_answers_while_a_video_is_decoded(monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+
+    import httpx
+
+    from signstream.stream import decoder
+    from signstream.stream.decoder import DecodeResult
+
+    started, release = threading.Event(), threading.Event()
+
+    def slow_decode(path, _decoder):
+        started.set()
+        release.wait(10)
+        return DecodeResult([], 1.0, 0, 0.0, []), None
+
+    monkeypatch.setattr(decoder, "decode_video", slow_decode)
+
+    async def scenario() -> tuple[int, int]:
+        app = create_app(FakeBackend())
+        transport = httpx.ASGITransport(app=app)
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=transport, base_url="http://test") as http,
+        ):
+            files = {"file": ("clip.mp4", b"video", "video/mp4")}
+            upload = asyncio.create_task(http.post("/predict/video", files=files))
+            while not started.is_set():
+                await asyncio.sleep(0.01)
+            health = await http.get("/health")
+            assert not upload.done()
+            release.set()
+            return health.status_code, (await upload).status_code
+
+    assert asyncio.run(scenario()) == (200, 200)

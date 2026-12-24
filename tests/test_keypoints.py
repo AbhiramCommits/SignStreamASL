@@ -119,3 +119,21 @@ def test_mediapipe_extractor_optional() -> None:
         assert keypoints.shape == (61, 3)
     finally:
         extractor.close()
+
+
+def test_resample_fps_keeps_the_duration() -> None:
+    from signstream.data.keypoints import resample_fps
+
+    ramp = np.zeros((60, 61, 3), dtype=np.float32)
+    ramp[:] = np.arange(60)[:, None, None]
+    halved = resample_fps(ramp, 60, 30)
+    assert halved.shape == (30, 61, 3)
+    assert halved[0, 0, 0] == 0 and halved[-1, 0, 0] == 59
+    assert resample_fps(ramp, 30, 30) is not None and len(resample_fps(ramp, 30, 30)) == 60
+
+
+def test_valid_fps_rejects_container_time_bases() -> None:
+    from signstream.data.keypoints import valid_fps
+
+    assert valid_fps(29.97) == 29.97
+    assert valid_fps(0.0) == valid_fps(1000.0) == valid_fps(float("nan")) == 30.0

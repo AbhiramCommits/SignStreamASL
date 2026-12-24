@@ -25,7 +25,8 @@ random_train: 0.70
 random_val: 0.15
 random_test: 0.15
 test_signers: ["S12", "S13", "S14"]
-val_signers: ["S11", "S10"]
+val_signers: ["S08", "S09"]
+gold_signers: ["S10", "S11"]
 splits: ["random", "signer_holdout"]
 manifest_version: v1
 schema_version: asl61-v1

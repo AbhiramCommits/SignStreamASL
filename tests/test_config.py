@@ -40,13 +40,17 @@ def test_invalid_data_config() -> None:
         DataConfig(random_train=0.9)
     with pytest.raises(ConfigError):
         DataConfig(test_signers=["S12"], val_signers=["S12"])
+    with pytest.raises(ConfigError):
+        DataConfig(gold_signers=["S12"])
 
 
 def test_invalid_model_config() -> None:
     with pytest.raises(ConfigError):
         ModelConfig(d_model=100, nhead=8)
     with pytest.raises(ConfigError):
-        ModelConfig(label_budget_fractions=[0.1], label_budget_epochs=[1, 2])
+        ModelConfig(label_budget_epochs=[4, 20])
+    with pytest.raises(ConfigError):
+        ModelConfig(label_budget_seeds=[11, 11])
 
 
 def test_eval_config_validation() -> None:

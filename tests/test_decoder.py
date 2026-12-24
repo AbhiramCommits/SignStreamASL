@@ -145,3 +145,17 @@ def test_continuous_evaluation_with_tiny_fixture(tmp_path: Path) -> None:
     assert "f1" in payload["primary"]
     loaded = load_continuous_sentence(directory / "sentence_000.npz")
     assert loaded["keypoints"].shape == (180, 61, 3)
+
+
+def test_a_hand_that_never_appears_reaches_the_model_as_zeros() -> None:
+    seen = []
+
+    def predictor(windows):
+        seen.append(windows)
+        return np.tile([0.9, 0.1], (len(windows), 1)).astype(np.float32)
+
+    sequence = np.ones((96, 61, 3), dtype=np.float32)
+    sequence[:, :21] = np.nan
+    result = SlidingWindowDecoder(predictor, ["a", "b"]).decode(sequence)
+    assert np.isfinite(seen[0]).all()
+    assert np.isfinite(result.mean_confidence)

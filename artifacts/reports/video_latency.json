@@ -1,0 +1,66 @@
+{
+  "video": {
+    "name": "What You Need to Know About Handwashing (ASL)",
+    "author": "Centers for Disease Control and Prevention",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ASL_Video_Series-_What_You_Need_to_Know_About_Handwashing.webm",
+    "sha1": "fa1ff018b603d49306fdcc434515a015b2d984c6"
+  },
+  "frame_size": [
+    1920,
+    1080
+  ],
+  "video_fps": 29.97002997002997,
+  "timed_frames": 900,
+  "warmup_frames": 30,
+  "frames_with_a_hand": 899,
+  "window": 48,
+  "stride": 8,
+  "stages": {
+    "read_frame": {
+      "n": 900,
+      "p50_ms": 1.737166996463202,
+      "p95_ms": 1.8253044981975108,
+      "mean_ms": 1.8000356046185415
+    },
+    "mediapipe": {
+      "n": 900,
+      "p50_ms": 23.97781249601394,
+      "p95_ms": 29.536658651340982,
+      "mean_ms": 24.53197410687507
+    },
+    "normalize": {
+      "n": 111,
+      "p50_ms": 0.24841699632816017,
+      "p95_ms": 0.26074999914271757,
+      "mean_ms": 0.249723747958899
+    },
+    "model": {
+      "n": 111,
+      "p50_ms": 0.7262080034706742,
+      "p95_ms": 0.8644795016152784,
+      "mean_ms": 0.7734336491216914
+    },
+    "whole_frame": {
+      "n": 900,
+      "p50_ms": 25.827062003372703,
+      "p95_ms": 31.883735744486327,
+      "mean_ms": 26.47709330899589
+    }
+  },
+  "end_to_end_fps": 37.76849627448488,
+  "environment": {
+    "cpu": "Apple M3",
+    "cpu_count": 8,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "mediapipe": "0.10.21",
+    "onnxruntime": "1.32.0"
+  },
+  "checkpoint": "eval/fixtures/pose_transformer.onnx (trained on synthetic skeletons, so its glosses mean nothing on real signing)",
+  "whole_clip": {
+    "clip_seconds": 139,
+    "endpoint": "/predict/video",
+    "seconds": 108.0,
+    "same_events_as_cli": true
+  }
+}

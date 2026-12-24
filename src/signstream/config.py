@@ -103,7 +103,9 @@ class DataConfig(_ValidatedConfig):
     random_val: float = 0.15
     random_test: float = 0.15
     test_signers: list[str] = field(default_factory=lambda: ["S12", "S13", "S14"])
-    val_signers: list[str] = field(default_factory=lambda: ["S11", "S10"])
+    val_signers: list[str] = field(default_factory=lambda: ["S08", "S09"])
+    # Only for the regression gate: in no split, so in no reported metric either.
+    gold_signers: list[str] = field(default_factory=lambda: ["S10", "S11"])
     splits: list[str] = field(default_factory=lambda: ["random", "signer_holdout"])
     manifest_version: str = "v1"
     schema_version: str = "asl61-v1"
@@ -141,9 +143,10 @@ class DataConfig(_ValidatedConfig):
         total_split = self.random_train + self.random_val + self.random_test
         if abs(total_split - 1.0) > 1e-6:
             raise ConfigError("random split fractions must sum to 1.0")
-        overlap = set(self.test_signers) & set(self.val_signers)
+        held_out = [*self.test_signers, *self.val_signers, *self.gold_signers]
+        overlap = {signer for signer in held_out if held_out.count(signer) > 1}
         if overlap:
-            raise ConfigError(f"test and validation signers overlap: {sorted(overlap)}")
+            raise ConfigError(f"test, validation and gold signers overlap: {sorted(overlap)}")
         if not 0.0 < self.curation_top_fraction < 1.0:
             raise ConfigError("curation_top_fraction must be strictly between 0 and 1")
 
@@ -180,8 +183,8 @@ class ModelConfig(_ValidatedConfig):
     label_budget_fractions: list[float] = field(
         default_factory=lambda: [0.05, 0.10, 0.25, 0.50, 1.00]
     )
-    label_budget_epochs: list[int] = field(default_factory=lambda: [5, 5, 5, 5, 6])
-    label_budget_seed: int = 11
+    label_budget_epochs: int = 60
+    label_budget_seeds: list[int] = field(default_factory=lambda: [11, 12, 13])
 
     def __post_init__(self) -> None:
         if self.d_model % self.nhead != 0:
@@ -194,8 +197,12 @@ class ModelConfig(_ValidatedConfig):
         _validate_fraction("dropout", self.dropout)
         _validate_fraction("label_smoothing", self.label_smoothing)
         _validate_fraction("warmup_ratio", self.warmup_ratio)
-        if len(self.label_budget_fractions) != len(self.label_budget_epochs):
-            raise ConfigError("label_budget_fractions and label_budget_epochs must align")
+        if not isinstance(self.label_budget_epochs, int) or self.label_budget_epochs <= 0:
+            raise ConfigError("label_budget_epochs must be one positive number for all fractions")
+        if not self.label_budget_seeds or len(set(self.label_budget_seeds)) != len(
+            self.label_budget_seeds
+        ):
+            raise ConfigError("label_budget_seeds must be distinct and not empty")
 
 
 @dataclass

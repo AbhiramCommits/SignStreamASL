@@ -45,6 +45,15 @@ def test_signer_holdout_has_zero_overlap(tmp_path: Path) -> None:
     assert not set(split["signer_lists"]["train"]) & set(split["signer_lists"]["val"])
 
 
+def test_gold_signers_are_in_no_split(tmp_path: Path) -> None:
+    config = DataConfig(data_dir=str(tmp_path / "data"))
+    payloads = write_split_files(_records(), config)
+    gold = set(payloads["signer_holdout"]["gold"])
+    assert len(gold) == 5 * 2 * 5
+    for split in payloads.values():
+        assert gold.isdisjoint([*split["train"], *split["val"], *split["test"]])
+
+
 def test_random_split_is_stratified(tmp_path: Path) -> None:
     config = DataConfig(seed=3, data_dir=str(tmp_path / "data"))
     records = _records(classes=4, takes=10)
@@ -54,7 +63,7 @@ def test_random_split_is_stratified(tmp_path: Path) -> None:
     label_map = {record["clip_id"]: record["label_id"] for record in records}
     train_counts = Counter(label_map[clip] for clip in split["train"])
     for label in range(4):
-        fraction = train_counts[label] / 140
+        fraction = train_counts[label] / 120
         assert abs(fraction - 0.70) < 0.08
 
 

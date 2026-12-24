@@ -90,14 +90,14 @@
   "fairness": {
     "abstain_threshold": 0.6,
     "best_signer": "S14",
-    "fairness_gap": 0.6126682736235718,
+    "fairness_gap": 0.6275398766065943,
     "handedness": {
       "left-dominant": {
         "n": 318,
         "signers": [
           "S13"
         ],
-        "top1": 0.6855345911949685
+        "top1": 0.6446540880503144
       },
       "right-dominant": {
         "n": 678,
@@ -105,81 +105,81 @@
           "S12",
           "S14"
         ],
-        "top1": 0.4218289085545723
+        "top1": 0.43215339233038347
       }
     },
-    "handedness_gap": 0.26370568264039623,
-    "high_low_top1_gap": 0.5910948937789617,
-    "mean_abstain_rate": 0.2604529686169084,
+    "handedness_gap": 0.21250069571993097,
+    "high_low_top1_gap": 0.5774753195585502,
+    "mean_abstain_rate": 0.2839394484860999,
     "per_signer": [
       {
-        "abstain_rate": 0.16422287390029325,
+        "abstain_rate": 0.21700879765395895,
         "handedness": "right-dominant",
-        "mean_confidence": 0.8334434628486633,
+        "mean_confidence": 0.7861267924308777,
         "n": 341,
         "quality_tier": "LOW",
         "signer": "S12",
-        "top1": 0.11730205278592376,
-        "top5": 0.45161290322580644
+        "top1": 0.12023460410557185,
+        "top5": 0.31085043988269795
       },
       {
-        "abstain_rate": 0.31446540880503143,
+        "abstain_rate": 0.36477987421383645,
         "handedness": "left-dominant",
-        "mean_confidence": 0.7293196320533752,
+        "mean_confidence": 0.6988765597343445,
         "n": 318,
         "quality_tier": "HIGH",
         "signer": "S13",
-        "top1": 0.6855345911949685,
-        "top5": 0.9213836477987422
+        "top1": 0.6446540880503144,
+        "top5": 0.9150943396226415
       },
       {
-        "abstain_rate": 0.3026706231454006,
+        "abstain_rate": 0.27002967359050445,
         "handedness": "right-dominant",
-        "mean_confidence": 0.7460974454879761,
+        "mean_confidence": 0.7554401159286499,
         "n": 337,
         "quality_tier": "HIGH",
         "signer": "S14",
-        "top1": 0.7299703264094956,
-        "top5": 0.9703264094955489
+        "top1": 0.7477744807121661,
+        "top5": 0.9673590504451038
       }
     ],
     "quality_tiers": {
       "HIGH": {
-        "max_signer_top1": 0.7299703264094956,
-        "min_signer_top1": 0.6855345911949685,
+        "max_signer_top1": 0.7477744807121661,
+        "min_signer_top1": 0.6446540880503144,
         "n": 655,
         "signers": [
           "S13",
           "S14"
         ],
-        "top1": 0.7083969465648855
+        "top1": 0.6977099236641221
       },
       "LOW": {
-        "max_signer_top1": 0.11730205278592376,
-        "min_signer_top1": 0.11730205278592376,
+        "max_signer_top1": 0.12023460410557185,
+        "min_signer_top1": 0.12023460410557185,
         "n": 341,
         "signers": [
           "S12"
         ],
-        "top1": 0.11730205278592376
+        "top1": 0.12023460410557185
       }
     },
     "worst_signer": "S12"
   },
   "gold_content_hash": null,
-  "manifest_hash": "af1b378a9531b50d5e83ef489532ad684ee896a83248afa99c86c9941d15224b",
+  "manifest_hash": "339b20cd97266c382267abdb4753a6af3b30a1ffeda928ecacb98ac80c5e9d7e",
   "metrics": {
-    "ece": 0.26678115265615976,
-    "macro_f1": 0.5356301620618752,
-    "micro_f1": 0.5060240963855421,
+    "ece": 0.24969009283077293,
+    "macro_f1": 0.5209779706764641,
+    "micro_f1": 0.5,
     "n": 996,
     "per_class": [
       {
         "class_id": 0,
-        "f1": 0.7333333333333333,
+        "f1": 0.47368421052631576,
         "gloss": "HELLO",
-        "precision": 0.8461538461538461,
-        "recall": 0.6470588235294118,
+        "precision": 0.42857142857142855,
+        "recall": 0.5294117647058824,
         "support": 17
       },
       {
@@ -192,26 +192,26 @@
       },
       {
         "class_id": 2,
-        "f1": 0.5,
+        "f1": 0.4666666666666667,
         "gloss": "HELP",
-        "precision": 1.0,
-        "recall": 0.3333333333333333,
+        "precision": 0.5833333333333334,
+        "recall": 0.3888888888888889,
         "support": 18
       },
       {
         "class_id": 3,
-        "f1": 0.5217391304347826,
+        "f1": 0.7333333333333333,
         "gloss": "WATER",
-        "precision": 1.0,
-        "recall": 0.35294117647058826,
+        "precision": 0.8461538461538461,
+        "recall": 0.6470588235294118,
         "support": 17
       },
       {
         "class_id": 4,
-        "f1": 0.45454545454545453,
+        "f1": 0.5517241379310345,
         "gloss": "NAME",
-        "precision": 1.0,
-        "recall": 0.29411764705882354,
+        "precision": 0.6666666666666666,
+        "recall": 0.47058823529411764,
         "support": 17
       },
       {
@@ -224,186 +224,186 @@
       },
       {
         "class_id": 6,
-        "f1": 0.625,
+        "f1": 0.72,
         "gloss": "YES",
-        "precision": 0.5555555555555556,
-        "recall": 0.7142857142857143,
+        "precision": 0.8181818181818182,
+        "recall": 0.6428571428571429,
         "support": 14
       },
       {
         "class_id": 7,
-        "f1": 0.2857142857142857,
+        "f1": 0.46153846153846156,
         "gloss": "NO",
-        "precision": 0.25,
-        "recall": 0.3333333333333333,
+        "precision": 0.35294117647058826,
+        "recall": 0.6666666666666666,
         "support": 18
       },
       {
         "class_id": 8,
-        "f1": 0.15384615384615385,
+        "f1": 0.3564356435643564,
         "gloss": "PLEASE",
-        "precision": 0.08333333333333333,
+        "precision": 0.21686746987951808,
         "recall": 1.0,
         "support": 18
       },
       {
         "class_id": 9,
-        "f1": 0.7586206896551724,
-        "gloss": "SORRY",
-        "precision": 0.9166666666666666,
-        "recall": 0.6470588235294118,
-        "support": 17
-      },
-      {
-        "class_id": 10,
-        "f1": 0.7333333333333333,
-        "gloss": "MORE",
-        "precision": 0.8461538461538461,
-        "recall": 0.6470588235294118,
-        "support": 17
-      },
-      {
-        "class_id": 11,
-        "f1": 0.64,
-        "gloss": "FINISH",
-        "precision": 0.8,
-        "recall": 0.5333333333333333,
-        "support": 15
-      },
-      {
-        "class_id": 12,
-        "f1": 0.5416666666666666,
-        "gloss": "EAT",
-        "precision": 0.3939393939393939,
-        "recall": 0.8666666666666667,
-        "support": 15
-      },
-      {
-        "class_id": 13,
-        "f1": 0.8,
-        "gloss": "DRINK",
-        "precision": 1.0,
-        "recall": 0.6666666666666666,
-        "support": 15
-      },
-      {
-        "class_id": 14,
-        "f1": 0.2222222222222222,
-        "gloss": "GO",
-        "precision": 1.0,
-        "recall": 0.125,
-        "support": 16
-      },
-      {
-        "class_id": 15,
-        "f1": 0.5882352941176471,
-        "gloss": "COME",
-        "precision": 1.0,
-        "recall": 0.4166666666666667,
-        "support": 12
-      },
-      {
-        "class_id": 16,
-        "f1": 0.8571428571428571,
-        "gloss": "WANT",
-        "precision": 1.0,
-        "recall": 0.75,
-        "support": 16
-      },
-      {
-        "class_id": 17,
-        "f1": 0.375,
-        "gloss": "NEED",
-        "precision": 0.2903225806451613,
-        "recall": 0.5294117647058824,
-        "support": 17
-      },
-      {
-        "class_id": 18,
-        "f1": 0.6896551724137931,
-        "gloss": "FRIEND",
-        "precision": 0.7692307692307693,
-        "recall": 0.625,
-        "support": 16
-      },
-      {
-        "class_id": 19,
-        "f1": 0.6666666666666666,
-        "gloss": "FAMILY",
-        "precision": 0.8333333333333334,
-        "recall": 0.5555555555555556,
-        "support": 18
-      },
-      {
-        "class_id": 20,
-        "f1": 0.6666666666666666,
-        "gloss": "MOTHER",
-        "precision": 0.56,
-        "recall": 0.8235294117647058,
-        "support": 17
-      },
-      {
-        "class_id": 21,
-        "f1": 0.7058823529411765,
-        "gloss": "FATHER",
-        "precision": 0.75,
-        "recall": 0.6666666666666666,
-        "support": 18
-      },
-      {
-        "class_id": 22,
-        "f1": 0.38095238095238093,
-        "gloss": "BROTHER",
-        "precision": 0.3333333333333333,
-        "recall": 0.4444444444444444,
-        "support": 18
-      },
-      {
-        "class_id": 23,
-        "f1": 0.7058823529411765,
-        "gloss": "SISTER",
-        "precision": 0.6666666666666666,
-        "recall": 0.75,
-        "support": 16
-      },
-      {
-        "class_id": 24,
         "f1": 0.5217391304347826,
-        "gloss": "HOME",
+        "gloss": "SORRY",
         "precision": 1.0,
         "recall": 0.35294117647058826,
         "support": 17
       },
       {
-        "class_id": 25,
-        "f1": 0.10526315789473684,
-        "gloss": "SCHOOL",
-        "precision": 0.25,
-        "recall": 0.06666666666666667,
+        "class_id": 10,
+        "f1": 0.7272727272727273,
+        "gloss": "MORE",
+        "precision": 0.75,
+        "recall": 0.7058823529411765,
+        "support": 17
+      },
+      {
+        "class_id": 11,
+        "f1": 0.5714285714285714,
+        "gloss": "FINISH",
+        "precision": 1.0,
+        "recall": 0.4,
         "support": 15
       },
       {
-        "class_id": 26,
-        "f1": 0.5405405405405406,
-        "gloss": "WORK",
-        "precision": 0.5263157894736842,
-        "recall": 0.5555555555555556,
-        "support": 18
+        "class_id": 12,
+        "f1": 0.4406779661016949,
+        "gloss": "EAT",
+        "precision": 0.29545454545454547,
+        "recall": 0.8666666666666667,
+        "support": 15
       },
       {
-        "class_id": 27,
+        "class_id": 13,
+        "f1": 0.75,
+        "gloss": "DRINK",
+        "precision": 1.0,
+        "recall": 0.6,
+        "support": 15
+      },
+      {
+        "class_id": 14,
         "f1": 0.5454545454545454,
-        "gloss": "PLAY",
+        "gloss": "GO",
         "precision": 1.0,
         "recall": 0.375,
         "support": 16
       },
       {
+        "class_id": 15,
+        "f1": 0.45454545454545453,
+        "gloss": "COME",
+        "precision": 0.5,
+        "recall": 0.4166666666666667,
+        "support": 12
+      },
+      {
+        "class_id": 16,
+        "f1": 0.7692307692307693,
+        "gloss": "WANT",
+        "precision": 1.0,
+        "recall": 0.625,
+        "support": 16
+      },
+      {
+        "class_id": 17,
+        "f1": 0.5116279069767442,
+        "gloss": "NEED",
+        "precision": 0.4230769230769231,
+        "recall": 0.6470588235294118,
+        "support": 17
+      },
+      {
+        "class_id": 18,
+        "f1": 0.11764705882352941,
+        "gloss": "FRIEND",
+        "precision": 1.0,
+        "recall": 0.0625,
+        "support": 16
+      },
+      {
+        "class_id": 19,
+        "f1": 0.37037037037037035,
+        "gloss": "FAMILY",
+        "precision": 0.2777777777777778,
+        "recall": 0.5555555555555556,
+        "support": 18
+      },
+      {
+        "class_id": 20,
+        "f1": 0.5714285714285714,
+        "gloss": "MOTHER",
+        "precision": 0.5555555555555556,
+        "recall": 0.5882352941176471,
+        "support": 17
+      },
+      {
+        "class_id": 21,
+        "f1": 0.8,
+        "gloss": "FATHER",
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "support": 18
+      },
+      {
+        "class_id": 22,
+        "f1": 0.37142857142857144,
+        "gloss": "BROTHER",
+        "precision": 0.25,
+        "recall": 0.7222222222222222,
+        "support": 18
+      },
+      {
+        "class_id": 23,
+        "f1": 0.72,
+        "gloss": "SISTER",
+        "precision": 1.0,
+        "recall": 0.5625,
+        "support": 16
+      },
+      {
+        "class_id": 24,
+        "f1": 0.5641025641025641,
+        "gloss": "HOME",
+        "precision": 0.5,
+        "recall": 0.6470588235294118,
+        "support": 17
+      },
+      {
+        "class_id": 25,
+        "f1": 0.2413793103448276,
+        "gloss": "SCHOOL",
+        "precision": 0.16279069767441862,
+        "recall": 0.4666666666666667,
+        "support": 15
+      },
+      {
+        "class_id": 26,
+        "f1": 0.325,
+        "gloss": "WORK",
+        "precision": 0.20967741935483872,
+        "recall": 0.7222222222222222,
+        "support": 18
+      },
+      {
+        "class_id": 27,
+        "f1": 0.47619047619047616,
+        "gloss": "PLAY",
+        "precision": 1.0,
+        "recall": 0.3125,
+        "support": 16
+      },
+      {
         "class_id": 28,
-        "f1": 0.36363636363636365,
+        "f1": 0.5714285714285714,
         "gloss": "READ",
-        "precision": 0.8,
-        "recall": 0.23529411764705882,
+        "precision": 0.5555555555555556,
+        "recall": 0.5882352941176471,
         "support": 17
       },
       {
@@ -416,33 +416,33 @@
       },
       {
         "class_id": 30,
-        "f1": 0.32,
+        "f1": 0.08333333333333333,
         "gloss": "TALK",
-        "precision": 0.5714285714285714,
-        "recall": 0.2222222222222222,
+        "precision": 0.16666666666666666,
+        "recall": 0.05555555555555555,
         "support": 18
       },
       {
         "class_id": 31,
-        "f1": 0.3888888888888889,
+        "f1": 0.56,
         "gloss": "SEE",
-        "precision": 0.35,
+        "precision": 0.7777777777777778,
         "recall": 0.4375,
         "support": 16
       },
       {
         "class_id": 32,
-        "f1": 0.47619047619047616,
+        "f1": 0.7692307692307693,
         "gloss": "LOOK",
         "precision": 1.0,
-        "recall": 0.3125,
+        "recall": 0.625,
         "support": 16
       },
       {
         "class_id": 33,
-        "f1": 0.6875,
+        "f1": 0.7333333333333333,
         "gloss": "WAIT",
-        "precision": 0.6875,
+        "precision": 0.7857142857142857,
         "recall": 0.6875,
         "support": 16
       },
@@ -456,42 +456,42 @@
       },
       {
         "class_id": 35,
-        "f1": 0.0,
+        "f1": 0.1,
         "gloss": "AGAIN",
-        "precision": 0.0,
-        "recall": 0.0,
+        "precision": 0.5,
+        "recall": 0.05555555555555555,
         "support": 18
       },
       {
         "class_id": 36,
-        "f1": 0.5454545454545454,
+        "f1": 0.45714285714285713,
         "gloss": "UNDERSTAND",
-        "precision": 0.46153846153846156,
-        "recall": 0.6666666666666666,
+        "precision": 0.47058823529411764,
+        "recall": 0.4444444444444444,
         "support": 18
       },
       {
         "class_id": 37,
-        "f1": 0.7906976744186046,
+        "f1": 0.6666666666666666,
         "gloss": "KNOW",
-        "precision": 0.68,
-        "recall": 0.9444444444444444,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
         "support": 18
       },
       {
         "class_id": 38,
-        "f1": 0.5833333333333334,
+        "f1": 0.7272727272727273,
         "gloss": "THINK",
-        "precision": 0.7,
-        "recall": 0.5,
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
         "support": 14
       },
       {
         "class_id": 39,
-        "f1": 0.36363636363636365,
+        "f1": 0.10526315789473684,
         "gloss": "FEEL",
         "precision": 1.0,
-        "recall": 0.2222222222222222,
+        "recall": 0.05555555555555555,
         "support": 18
       },
       {
@@ -504,82 +504,82 @@
       },
       {
         "class_id": 41,
-        "f1": 0.0,
+        "f1": 0.11764705882352941,
         "gloss": "SAD",
-        "precision": 0.0,
-        "recall": 0.0,
+        "precision": 1.0,
+        "recall": 0.0625,
         "support": 16
       },
       {
         "class_id": 42,
-        "f1": 0.3,
+        "f1": 0.56,
         "gloss": "ANGRY",
-        "precision": 1.0,
-        "recall": 0.17647058823529413,
+        "precision": 0.875,
+        "recall": 0.4117647058823529,
         "support": 17
       },
       {
         "class_id": 43,
-        "f1": 0.7142857142857143,
+        "f1": 0.6153846153846154,
         "gloss": "LOVE",
         "precision": 1.0,
-        "recall": 0.5555555555555556,
+        "recall": 0.4444444444444444,
         "support": 18
       },
       {
         "class_id": 44,
-        "f1": 0.32,
+        "f1": 0.25196850393700787,
         "gloss": "LIKE",
-        "precision": 0.2033898305084746,
-        "recall": 0.75,
+        "precision": 0.14414414414414414,
+        "recall": 1.0,
         "support": 16
       },
       {
         "class_id": 45,
-        "f1": 0.7692307692307693,
+        "f1": 0.5,
         "gloss": "GOOD",
-        "precision": 0.9090909090909091,
-        "recall": 0.6666666666666666,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
         "support": 15
       },
       {
         "class_id": 46,
-        "f1": 0.4727272727272727,
+        "f1": 0.6153846153846154,
         "gloss": "BAD",
-        "precision": 0.3333333333333333,
-        "recall": 0.8125,
+        "precision": 0.8,
+        "recall": 0.5,
         "support": 16
       },
       {
         "class_id": 47,
-        "f1": 0.2,
+        "f1": 0.3225806451612903,
         "gloss": "BIG",
-        "precision": 1.0,
-        "recall": 0.1111111111111111,
+        "precision": 0.38461538461538464,
+        "recall": 0.2777777777777778,
         "support": 18
       },
       {
         "class_id": 48,
-        "f1": 0.7333333333333333,
+        "f1": 0.6486486486486487,
         "gloss": "SMALL",
-        "precision": 0.9166666666666666,
-        "recall": 0.6111111111111112,
+        "precision": 0.631578947368421,
+        "recall": 0.6666666666666666,
         "support": 18
       },
       {
         "class_id": 49,
-        "f1": 0.5714285714285714,
+        "f1": 0.7407407407407407,
         "gloss": "HOT",
-        "precision": 0.5263157894736842,
+        "precision": 0.9090909090909091,
         "recall": 0.625,
         "support": 16
       },
       {
         "class_id": 50,
-        "f1": 0.47368421052631576,
+        "f1": 0.0,
         "gloss": "COLD",
-        "precision": 0.42857142857142855,
-        "recall": 0.5294117647058824,
+        "precision": 0.0,
+        "recall": 0.0,
         "support": 17
       },
       {
@@ -592,65 +592,65 @@
       },
       {
         "class_id": 52,
-        "f1": 0.47619047619047616,
+        "f1": 0.7692307692307693,
         "gloss": "NIGHT",
         "precision": 1.0,
-        "recall": 0.3125,
+        "recall": 0.625,
         "support": 16
       },
       {
         "class_id": 53,
-        "f1": 0.7407407407407407,
+        "f1": 0.5833333333333334,
         "gloss": "TIME",
         "precision": 1.0,
-        "recall": 0.5882352941176471,
+        "recall": 0.4117647058823529,
         "support": 17
       },
       {
         "class_id": 54,
-        "f1": 0.7407407407407407,
+        "f1": 0.21052631578947367,
         "gloss": "NOW",
         "precision": 1.0,
-        "recall": 0.5882352941176471,
+        "recall": 0.11764705882352941,
         "support": 17
       },
       {
         "class_id": 55,
-        "f1": 0.5161290322580645,
+        "f1": 0.43478260869565216,
         "gloss": "LATER",
-        "precision": 0.5714285714285714,
-        "recall": 0.47058823529411764,
+        "precision": 0.8333333333333334,
+        "recall": 0.29411764705882354,
         "support": 17
       },
       {
         "class_id": 56,
-        "f1": 0.6363636363636364,
+        "f1": 0.5714285714285714,
         "gloss": "MORNING",
         "precision": 1.0,
-        "recall": 0.4666666666666667,
+        "recall": 0.4,
         "support": 15
       },
       {
         "class_id": 57,
-        "f1": 0.2857142857142857,
+        "f1": 0.4444444444444444,
         "gloss": "EVENING",
-        "precision": 0.6,
-        "recall": 0.1875,
+        "precision": 0.5454545454545454,
+        "recall": 0.375,
         "support": 16
       },
       {
         "class_id": 58,
-        "f1": 0.7222222222222222,
+        "f1": 0.8125,
         "gloss": "WHERE",
-        "precision": 0.5652173913043478,
+        "precision": 0.6842105263157895,
         "recall": 1.0,
         "support": 13
       },
       {
         "class_id": 59,
-        "f1": 0.7272727272727273,
+        "f1": 0.7741935483870968,
         "gloss": "WHO",
-        "precision": 0.8,
+        "precision": 0.9230769230769231,
         "recall": 0.6666666666666666,
         "support": 18
       }
@@ -665,170 +665,170 @@
       },
       {
         "accuracy": 0.0,
-        "avg_confidence": 0.0,
+        "avg_confidence": 0.19535531103610992,
         "bin": "0.1-0.2",
-        "count": 0,
-        "gap": 0.0
+        "count": 1,
+        "gap": 0.19535531103610992
       },
       {
-        "accuracy": 0.36363636363636365,
-        "avg_confidence": 0.26584818823771045,
+        "accuracy": 0.30434782608695654,
+        "avg_confidence": 0.2653040270442548,
         "bin": "0.2-0.3",
-        "count": 11,
-        "gap": 0.0977881753986532
+        "count": 23,
+        "gap": 0.03904379904270172
       },
       {
-        "accuracy": 0.35185185185185186,
-        "avg_confidence": 0.35668590388916155,
+        "accuracy": 0.2641509433962264,
+        "avg_confidence": 0.35574413639194563,
         "bin": "0.3-0.4",
-        "count": 54,
-        "gap": 0.0048340520373096885
+        "count": 53,
+        "gap": 0.09159319299571922
       },
       {
-        "accuracy": 0.38823529411764707,
-        "avg_confidence": 0.4580998599529266,
+        "accuracy": 0.3448275862068966,
+        "avg_confidence": 0.4524805672552394,
         "bin": "0.4-0.5",
-        "count": 85,
-        "gap": 0.06986456583527956
+        "count": 87,
+        "gap": 0.10765298104834281
       },
       {
-        "accuracy": 0.2962962962962963,
-        "avg_confidence": 0.5500758676617233,
+        "accuracy": 0.3333333333333333,
+        "avg_confidence": 0.5521669479516836,
         "bin": "0.5-0.6",
-        "count": 108,
-        "gap": 0.25377957136542706
-      },
-      {
-        "accuracy": 0.46875,
-        "avg_confidence": 0.6503506867835919,
-        "bin": "0.6-0.7",
-        "count": 96,
-        "gap": 0.18160068678359187
-      },
-      {
-        "accuracy": 0.55,
-        "avg_confidence": 0.7534389118353526,
-        "bin": "0.7-0.8",
-        "count": 120,
-        "gap": 0.20343891183535256
-      },
-      {
-        "accuracy": 0.5811965811965812,
-        "avg_confidence": 0.8535150946714939,
-        "bin": "0.8-0.9",
         "count": 117,
-        "gap": 0.27231851347491265
+        "gap": 0.21883361461835033
       },
       {
-        "accuracy": 0.5851851851851851,
-        "avg_confidence": 0.9736371261102182,
+        "accuracy": 0.40384615384615385,
+        "avg_confidence": 0.6529083681794313,
+        "bin": "0.6-0.7",
+        "count": 104,
+        "gap": 0.24906221433327747
+      },
+      {
+        "accuracy": 0.4827586206896552,
+        "avg_confidence": 0.7461407806338936,
+        "bin": "0.7-0.8",
+        "count": 116,
+        "gap": 0.26338215994423836
+      },
+      {
+        "accuracy": 0.5664335664335665,
+        "avg_confidence": 0.8536079288362624,
+        "bin": "0.8-0.9",
+        "count": 143,
+        "gap": 0.2871743624026959
+      },
+      {
+        "accuracy": 0.6505681818181818,
+        "avg_confidence": 0.963788220489567,
         "bin": "0.9-1.0",
-        "count": 405,
-        "gap": 0.3884519409250331
+        "count": 352,
+        "gap": 0.31322003867138526
       }
     ],
-    "top1": 0.5060240963855421,
-    "top5": 0.7771084337349398,
+    "top1": 0.5,
+    "top5": 0.7259036144578314,
     "top_confusions": [
       {
-        "count": 12,
+        "count": 11,
         "predicted_gloss": "PLEASE",
         "true_gloss": "HELP"
       },
       {
-        "count": 11,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "HOME"
-      },
-      {
-        "count": 8,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "BROTHER"
-      },
-      {
         "count": 7,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "FAMILY"
-      },
-      {
-        "count": 7,
-        "predicted_gloss": "BAD",
-        "true_gloss": "SAD"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "WATER"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "NO",
-        "true_gloss": "NAME"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "SEE",
-        "true_gloss": "NO"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "PLEASE",
+        "predicted_gloss": "BROTHER",
         "true_gloss": "FINISH"
       },
       {
-        "count": 6,
-        "predicted_gloss": "MOTHER",
-        "true_gloss": "FATHER"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "PLAY"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "READ"
-      },
-      {
-        "count": 6,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "WRITE"
-      },
-      {
-        "count": 6,
+        "count": 7,
         "predicted_gloss": "LIKE",
         "true_gloss": "TALK"
       },
       {
         "count": 6,
+        "predicted_gloss": "SMALL",
+        "true_gloss": "SORRY"
+      },
+      {
+        "count": 6,
+        "predicted_gloss": "EAT",
+        "true_gloss": "FAMILY"
+      },
+      {
+        "count": 6,
         "predicted_gloss": "PLEASE",
-        "true_gloss": "NIGHT"
+        "true_gloss": "HOME"
+      },
+      {
+        "count": 6,
+        "predicted_gloss": "LIKE",
+        "true_gloss": "AGAIN"
+      },
+      {
+        "count": 6,
+        "predicted_gloss": "WORK",
+        "true_gloss": "BIG"
+      },
+      {
+        "count": 6,
+        "predicted_gloss": "NEED",
+        "true_gloss": "COLD"
+      },
+      {
+        "count": 6,
+        "predicted_gloss": "SCHOOL",
+        "true_gloss": "NOW"
       },
       {
         "count": 5,
-        "predicted_gloss": "HOT",
-        "true_gloss": "WATER"
+        "predicted_gloss": "FAMILY",
+        "true_gloss": "STOP"
       },
       {
         "count": 5,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "DRINK"
+        "predicted_gloss": "WORK",
+        "true_gloss": "AGAIN"
+      },
+      {
+        "count": 5,
+        "predicted_gloss": "WORK",
+        "true_gloss": "GOOD"
+      },
+      {
+        "count": 5,
+        "predicted_gloss": "WORK",
+        "true_gloss": "COLD"
       },
       {
         "count": 5,
         "predicted_gloss": "LIKE",
-        "true_gloss": "GO"
+        "true_gloss": "COLD"
       },
       {
         "count": 5,
-        "predicted_gloss": "PLEASE",
-        "true_gloss": "FRIEND"
+        "predicted_gloss": "BROTHER",
+        "true_gloss": "TIME"
       },
       {
         "count": 5,
-        "predicted_gloss": "BAD",
-        "true_gloss": "SCHOOL"
+        "predicted_gloss": "LIKE",
+        "true_gloss": "LATER"
+      },
+      {
+        "count": 4,
+        "predicted_gloss": "LIKE",
+        "true_gloss": "HELLO"
+      },
+      {
+        "count": 4,
+        "predicted_gloss": "BROTHER",
+        "true_gloss": "THANK-YOU"
+      },
+      {
+        "count": 4,
+        "predicted_gloss": "NO",
+        "true_gloss": "NAME"
       }
     ]
   },

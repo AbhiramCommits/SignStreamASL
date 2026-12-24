@@ -6,7 +6,9 @@ import json
 import logging
 import os
 import platform
+import subprocess
 import time
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -87,7 +89,6 @@ def benchmark_latency(
     )
     stride = eval_config().stride
     window_throughput = streaming["throughput_clips_s"]
-    max_realtime_fps = window_throughput * stride
     results["streaming"] = {
         "backend": "onnx",
         "window_frames": 48,
@@ -96,9 +97,6 @@ def benchmark_latency(
         "ms_per_window_p95": streaming["p95_ms"],
         "windows_per_second": window_throughput,
         "required_windows_per_second_at_30fps": 30.0 / stride,
-        "implied_max_realtime_fps": max_realtime_fps,
-        "webcam_requirement_fps": 30.0,
-        "realtime_viable_at_30fps": bool(max_realtime_fps >= 30.0),
     }
     payload = {
         "checkpoint": str(checkpoint),
@@ -144,10 +142,120 @@ def benchmark_latency(
             "",
             f"- p50 per window: **{stream['ms_per_window_p50']:.3f} ms**",
             f"- p95 per window: **{stream['ms_per_window_p95']:.3f} ms**",
-            f"- Implied maximum real-time frame rate: **{stream['implied_max_realtime_fps']:.1f} FPS**",
-            f"- 30 FPS webcam viable: **{'yes' if stream['realtime_viable_at_30fps'] else 'no'}**",
+            "",
+            "This is the model alone. For the whole video path, see `video_latency.json`.",
             "",
         ]
     )
     (reports / "latency.md").write_text("\n".join(lines), encoding="utf-8")
     return payload
+
+
+def cpu_name() -> str:
+    """The processor's marketing name; ``platform.processor()`` is just ``arm`` on a Mac."""
+    if platform.system() == "Darwin":
+        command = ["sysctl", "-n", "machdep.cpu.brand_string"]
+        return subprocess.run(command, capture_output=True, text=True).stdout.strip()
+    for line in Path("/proc/cpuinfo").read_text().splitlines():
+        if line.startswith("model name"):
+            return line.split(":", 1)[1].strip()
+    return platform.machine()
+
+
+def _summary(milliseconds: list[float]) -> dict[str, float]:
+    array = np.asarray(milliseconds)
+    return {
+        "n": len(array),
+        "p50_ms": float(np.percentile(array, 50)),
+        "p95_ms": float(np.percentile(array, 95)),
+        "mean_ms": float(array.mean()),
+    }
+
+
+def benchmark_video(
+    video: str | Path,
+    checkpoint: str | Path,
+    onnx_path: str | Path,
+    *,
+    max_frames: int = 900,
+    warmup: int = 30,
+) -> dict[str, Any]:
+    """Time every stage of live decoding on a real video, one frame at a time.
+
+    Every frame is read and passed through MediaPipe. Every ``stride`` frames the last
+    ``window`` frames are normalized and classified, as a live decoder would do.
+    """
+    import cv2  # type: ignore[import-not-found]
+
+    from signstream.data.keypoints import (
+        MediaPipeExtractor,
+        _fill_nan_time,
+        normalize_sequence,
+        valid_fps,
+    )
+
+    config = eval_config()
+    backend = OnnxBackend(str(onnx_path), str(checkpoint))
+    capture = cv2.VideoCapture(str(video))
+    if not capture.isOpened():
+        raise FileNotFoundError(f"Cannot open video: {video}")
+    fps = valid_fps(capture.get(cv2.CAP_PROP_FPS))
+    stages: dict[str, list[float]] = {
+        "read_frame": [], "mediapipe": [], "normalize": [], "model": [], "whole_frame": [],
+    }
+    hands_seen = 0
+    frames: list[np.ndarray] = []
+
+    def timed(name: str, function):
+        start = time.perf_counter()
+        value = function()
+        if len(frames) >= warmup:
+            stages[name].append((time.perf_counter() - start) * 1000.0)
+        return value
+
+    with MediaPipeExtractor() as extractor:
+        while len(frames) < warmup + max_frames:
+            begin = time.perf_counter()
+            ok, image = timed("read_frame", capture.read)
+            if not ok:
+                break
+            size = [int(image.shape[1]), int(image.shape[0])]
+            keypoints = timed("mediapipe", lambda image=image: extractor.process_frame(image))
+            measured = len(frames) >= warmup
+            hands_seen += measured and bool(np.isfinite(keypoints[:42]).any())
+            if len(frames) + 1 >= config.window and (len(frames) + 1) % config.stride == 0:
+                recent = np.stack([*frames[-config.window + 1 :], keypoints])
+                window = timed(
+                    "normalize",
+                    lambda recent=recent: np.nan_to_num(
+                        normalize_sequence(_fill_nan_time(recent)), nan=0.0
+                    ).reshape(1, config.window, -1),
+                )
+                timed("model", lambda window=window: backend.predict(window))
+            if measured:
+                stages["whole_frame"].append((time.perf_counter() - begin) * 1000.0)
+            frames.append(keypoints)
+    capture.release()
+    if not stages["whole_frame"]:
+        raise RuntimeError(f"{video} has no more than {warmup} readable frames")
+
+    count = len(stages["whole_frame"])
+    return {
+        "video": Path(video).name,
+        "frame_size": size,
+        "video_fps": fps,
+        "timed_frames": count,
+        "warmup_frames": warmup,
+        "frames_with_a_hand": hands_seen,
+        "window": config.window,
+        "stride": config.stride,
+        "stages": {name: _summary(values) for name, values in stages.items() if values},
+        "end_to_end_fps": 1000.0 * count / sum(stages["whole_frame"]),
+        "environment": {
+            "cpu": cpu_name(),
+            "cpu_count": os.cpu_count(),
+            "platform": platform.platform(),
+            "mediapipe": version("mediapipe"),
+            "onnxruntime": version("onnxruntime"),
+        },
+    }
