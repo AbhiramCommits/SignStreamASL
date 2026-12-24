@@ -16,6 +16,7 @@ from torch.utils.data import DataLoader
 from signstream.config import EvalConfig, data_config, eval_config
 from signstream.data.corpus import GLOSSES
 from signstream.data.dataset import SignClipDataset, collate_fn
+from signstream.eval.fairness import per_signer_report
 from signstream.eval.metrics import classification_bundle
 from signstream.models.baselines import PooledLinearProbe
 from signstream.train import load_checkpoint_model
@@ -37,18 +38,18 @@ def build_gold_set(
 ) -> dict[str, Any]:
     """Create a frozen 300-clip gold set balanced across all 60 glosses.
 
-    Five clips per gloss are chosen round-robin from the held-out signers,
-    guaranteeing both LOW and HIGH capture-quality tiers are represented.
+    Five clips per gloss are chosen round-robin from the gold signers, who are in
+    no training, validation or test split.
     """
     eval_cfg = config or eval_config()
     data_cfg = data_config()
     data_dir = Path(data_cfg.data_dir)
     records = json.loads((data_dir / "index.json").read_text(encoding="utf-8"))
     split = json.loads((data_dir / "splits" / "signer_holdout.json").read_text(encoding="utf-8"))
-    test_ids = set(split["test"])
+    gold_ids = set(split["gold"])
     by_gloss: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for record in records:
-        if record["clip_id"] in test_ids:
+        if record["clip_id"] in gold_ids:
             by_gloss[int(record["label_id"])].append(record)
 
     selected: list[dict[str, Any]] = []
@@ -69,7 +70,7 @@ def build_gold_set(
             if all(not pool for pool in by_signer.values()):
                 break
         if len(chosen) != 5:
-            raise RuntimeError(f"Gloss {GLOSSES[label_id]} has fewer than 5 held-out clips")
+            raise RuntimeError(f"Gloss {GLOSSES[label_id]} has fewer than 5 clips by the gold signers")
         selected.extend(chosen)
 
     clips = [
@@ -79,8 +80,8 @@ def build_gold_set(
     if len(clips) != eval_cfg.gold_size:
         raise RuntimeError(f"Expected {eval_cfg.gold_size} gold clips, got {len(clips)}")
     gold: dict[str, Any] = {
-        "schema": "signstream-gold-v1",
-        "split": "signer_holdout",
+        "schema": "signstream-gold-v2",
+        "split": "gold",
         "n_clips": len(clips),
         "clips": clips,
         "signer_distribution": dict(
@@ -115,6 +116,20 @@ def load_gold_set(path: str | Path | None = None) -> dict[str, Any]:
             f"Gold-set content hash mismatch: stored={gold.get('content_hash')} computed={expected}"
         )
     return gold
+
+
+def assert_gold_is_independent(gold: dict[str, Any], splits_dir: str | Path) -> None:
+    """Refuse a gold set that shares clips with any training, validation or test part."""
+    ids = {clip["clip_id"] for clip in gold["clips"]}
+    for path in sorted(Path(splits_dir).glob("*.json")):
+        split = json.loads(path.read_text(encoding="utf-8"))
+        for part in ("train", "val", "test"):
+            shared = ids.intersection(split[part])
+            if shared:
+                raise ValueError(
+                    f"{len(shared)} gold clips are also in the {part} part of {path.name}; "
+                    "splits from an older version need `signstream build-data` again"
+                )
 
 
 def predict_for_ids(
@@ -176,10 +191,18 @@ def evaluate_gold(
     """Evaluate a checkpoint on the frozen gold set."""
     eval_cfg = config or eval_config()
     gold = load_gold_set(gold_path or eval_cfg.gold_path)
+    assert_gold_is_independent(gold, Path(data_config().data_dir) / "splits")
     clip_ids = [clip["clip_id"] for clip in gold["clips"]]
-    probabilities, y_true, _, payload = predict_for_ids(checkpoint, clip_ids, config=eval_cfg)
+    probabilities, y_true, records, payload = predict_for_ids(checkpoint, clip_ids, config=eval_cfg)
     bundle = classification_bundle(
         probabilities, y_true, list(payload.get("class_names", GLOSSES)), n_bins=eval_cfg.n_bins
+    )
+    fairness = per_signer_report(
+        records,
+        y_true,
+        probabilities.argmax(axis=1),
+        probabilities,
+        threshold=eval_cfg.confidence_threshold,
     )
     return {
         "checkpoint": str(checkpoint),
@@ -191,4 +214,5 @@ def evaluate_gold(
         "top5": bundle["top5"],
         "macro_f1": bundle["macro_f1"],
         "ece": bundle["ece"],
+        "fairness_gap": fairness["fairness_gap"],
     }

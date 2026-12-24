@@ -11,21 +11,7 @@ from signstream import __version__
 from signstream.logging_utils import setup_logging
 
 
-def _print_args(command: str, args: argparse.Namespace) -> int:
-    payload = {k: v for k, v in vars(args).items() if k not in {"func", "command"}}
-    print(f"{command}: {json.dumps(payload, indent=2, sort_keys=True, default=str)}")
-    return 0
-
-
-def _stub(command: str):
-    def run(args: argparse.Namespace) -> int:
-        return _print_args(command, args)
-
-    return run
-
-
 def _cmd_build_data(args: argparse.Namespace) -> int:
-    import json
     from pathlib import Path
 
     from signstream.config import data_config
@@ -80,7 +66,6 @@ def _cmd_build_data(args: argparse.Namespace) -> int:
 
 
 def _cmd_extract_keypoints(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.data.keypoints import (
         MissingDependencyError,
@@ -97,7 +82,6 @@ def _cmd_extract_keypoints(args: argparse.Namespace) -> int:
 
 
 def _cmd_train(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.train import prepare_model_config, train_model
 
@@ -129,7 +113,6 @@ def _cmd_train(args: argparse.Namespace) -> int:
 
 
 def _cmd_label_budget(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.train import prepare_model_config, run_label_budget
 
@@ -140,7 +123,6 @@ def _cmd_label_budget(args: argparse.Namespace) -> int:
 
 
 def _cmd_evaluate(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.config import eval_config
     from signstream.eval.report import evaluate_checkpoint
@@ -177,7 +159,6 @@ def _print_events(title: str, events: list[object]) -> None:
 
 
 def _cmd_decode(args: argparse.Namespace) -> int:
-    import json
     from pathlib import Path
 
     from signstream.config import eval_config
@@ -263,14 +244,12 @@ def _cmd_decode(args: argparse.Namespace) -> int:
 
 
 def _cmd_regress(args: argparse.Namespace) -> int:
-    import json
     from pathlib import Path
 
     import yaml
 
     from signstream.config import eval_config
     from signstream.eval.gold import build_gold_set, evaluate_gold
-    from signstream.eval.report import evaluate_checkpoint
 
     thresholds = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     gold_cfg = thresholds.get("gold", {})
@@ -285,14 +264,11 @@ def _cmd_regress(args: argparse.Namespace) -> int:
     if not gold_path.exists():
         build_gold_set()
     gold_metrics = evaluate_gold(checkpoint, gold_path=gold_path)
-    split = str(gold_cfg.get("split", "signer_holdout"))
-    evaluation = evaluate_checkpoint(checkpoint, split=split)
-    fairness_gap = float(evaluation["fairness"]["fairness_gap"])
     actual = {
         "top1": float(gold_metrics["top1"]),
         "top5": float(gold_metrics["top5"]),
         "macro_f1": float(gold_metrics["macro_f1"]),
-        "max_fairness_gap": fairness_gap,
+        "max_fairness_gap": float(gold_metrics["fairness_gap"]),
     }
     from signstream.eval.regression import evaluate_gate, gate_table
 
@@ -321,7 +297,6 @@ def _cmd_regress(args: argparse.Namespace) -> int:
 
 
 def _cmd_export_onnx(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.export.onnx_export import export_onnx
 
@@ -331,7 +306,6 @@ def _cmd_export_onnx(args: argparse.Namespace) -> int:
 
 
 def _cmd_bench(args: argparse.Namespace) -> int:
-    import json
 
     from signstream.bench.latency import benchmark_latency
 

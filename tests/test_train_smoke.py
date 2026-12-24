@@ -17,6 +17,7 @@ from signstream.train import (
     load_checkpoint_model,
     prepare_model_config,
     set_seed,
+    summarize_label_budget,
     top_k_correct,
     torch_predict,
 )
@@ -121,3 +122,15 @@ def test_tracker_mlflow_local_backend(tmp_path: Path, monkeypatch) -> None:
     tracker.end_run()
     assert (tmp_path / "mlruns").exists()
     assert (tmp_path / "runs" / "mlflow_run" / "metrics.jsonl").exists()
+
+
+def test_label_budget_summary_uses_sample_deviation() -> None:
+    runs = [
+        {"label_fraction": f, "labels": n, "stopped_early": s, "test_top1": t, "test_top5": 0.5}
+        for f, n, s, t in [(1.0, 40, True, 0.8), (0.1, 4, True, 0.1), (0.1, 4, False, 0.3)]
+    ]
+    small, full = summarize_label_budget(runs)
+    assert (small["label_fraction"], small["seeds"], small["stopped_early"]) == (0.1, 2, 1)
+    assert abs(small["test_top1_mean"] - 0.2) < 1e-9
+    assert abs(small["test_top1_std"] - 0.02**0.5) < 1e-9
+    assert full["test_top1_std"] is None

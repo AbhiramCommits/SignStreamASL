@@ -23,5 +23,5 @@ reports_dir: artifacts/reports
 runs_dir: artifacts/runs
 mlflow_uri: mlruns
 label_budget_fractions: [0.05, 0.10, 0.25, 0.50, 1.00]
-label_budget_epochs: [4, 4, 4, 4, 5]
-label_budget_seed: 11
+label_budget_epochs: 60
+label_budget_seeds: [11, 12, 13]

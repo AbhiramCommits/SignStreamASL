@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
 from signstream.cli import main
-from signstream.config import load_config
-from signstream.eval.gold import load_gold_set
+from signstream.config import data_config, load_config
+from signstream.eval.gold import assert_gold_is_independent, load_gold_set
 from signstream.eval.regression import evaluate_gate, gate_table
 
 
@@ -16,8 +17,25 @@ def test_gold_set_is_frozen_and_balanced() -> None:
     gold = load_gold_set()
     assert gold["n_clips"] == 300
     assert len(gold["content_hash"]) == 64
-    assert gold["signer_distribution"] == {"S12": 120, "S13": 119, "S14": 61}
+    assert gold["signer_distribution"] == {"S10": 180, "S11": 120}
     assert gold["quality_tier_distribution"] == {"HIGH": 180, "LOW": 120}
+
+
+def test_gold_clips_are_in_no_split() -> None:
+    config = data_config()
+    signers = {clip["clip_id"].split("_")[1] for clip in load_gold_set()["clips"]}
+    assert signers == set(config.gold_signers)
+    assert signers.isdisjoint([*config.test_signers, *config.val_signers])
+
+
+def test_overlap_with_a_split_is_refused(tmp_path: Path) -> None:
+    gold = {"clips": [{"clip_id": "a"}, {"clip_id": "b"}]}
+    split = tmp_path / "signer_holdout.json"
+    split.write_text(json.dumps({"train": ["c"], "val": [], "test": ["d"]}), encoding="utf-8")
+    assert_gold_is_independent(gold, tmp_path)
+    split.write_text(json.dumps({"train": ["c"], "val": [], "test": ["b"]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="1 gold clips are also in the test part"):
+        assert_gold_is_independent(gold, tmp_path)
 
 
 def test_threshold_config_is_populated() -> None:
