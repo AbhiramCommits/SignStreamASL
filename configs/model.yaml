@@ -9,7 +9,7 @@ num_layers: 4
 ffn_dim: 256
 dropout: 0.1
 batch_size: 256
-epochs: 20
+epochs: 60
 learning_rate: 0.001
 weight_decay: 0.01
 label_smoothing: 0.05

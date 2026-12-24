@@ -7,9 +7,9 @@
     "batch": true,
     "sequence": true
   },
-  "manifest_hash": "af1b378a9531b50d5e83ef489532ad684ee896a83248afa99c86c9941d15224b",
-  "max_abs_logit_delta": 6.198883056640625e-06,
-  "mean_abs_logit_delta": 6.319158387668722e-07,
+  "manifest_hash": "339b20cd97266c382267abdb4753a6af3b30a1ffeda928ecacb98ac80c5e9d7e",
+  "max_abs_logit_delta": 1.0967254638671875e-05,
+  "mean_abs_logit_delta": 7.129686991902418e-07,
   "n_parity_clips": 500,
   "onnx_path": "artifacts/onnx/pose_transformer.onnx",
   "onnx_size_bytes": 2416116,

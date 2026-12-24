@@ -89,7 +89,6 @@ def benchmark_latency(
     )
     stride = eval_config().stride
     window_throughput = streaming["throughput_clips_s"]
-    max_realtime_fps = window_throughput * stride
     results["streaming"] = {
         "backend": "onnx",
         "window_frames": 48,
@@ -98,9 +97,6 @@ def benchmark_latency(
         "ms_per_window_p95": streaming["p95_ms"],
         "windows_per_second": window_throughput,
         "required_windows_per_second_at_30fps": 30.0 / stride,
-        "implied_max_realtime_fps": max_realtime_fps,
-        "webcam_requirement_fps": 30.0,
-        "realtime_viable_at_30fps": bool(max_realtime_fps >= 30.0),
     }
     payload = {
         "checkpoint": str(checkpoint),
@@ -146,8 +142,8 @@ def benchmark_latency(
             "",
             f"- p50 per window: **{stream['ms_per_window_p50']:.3f} ms**",
             f"- p95 per window: **{stream['ms_per_window_p95']:.3f} ms**",
-            f"- Implied maximum real-time frame rate: **{stream['implied_max_realtime_fps']:.1f} FPS**",
-            f"- 30 FPS webcam viable: **{'yes' if stream['realtime_viable_at_30fps'] else 'no'}**",
+            "",
+            "This is the model alone. For the whole video path, see `video_latency.json`.",
             "",
         ]
     )
