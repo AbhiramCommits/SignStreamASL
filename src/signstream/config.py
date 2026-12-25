@@ -189,8 +189,10 @@ class ModelConfig(_ValidatedConfig):
     def __post_init__(self) -> None:
         if self.d_model % self.nhead != 0:
             raise ConfigError("d_model must be divisible by nhead")
-        if self.feature_dim != 183 or self.num_classes != 60:
-            raise ConfigError("model feature_dim and num_classes must match the 60-class schema")
+        if self.feature_dim != 183:
+            raise ConfigError("model feature_dim must match the 61-landmark schema")
+        if self.num_classes < 2:
+            raise ConfigError("num_classes must be at least 2")
         for name in ("seed", "epochs", "batch_size", "d_model", "ffn_dim"):
             if int(getattr(self, name)) <= 0:
                 raise ConfigError(f"{name} must be positive")

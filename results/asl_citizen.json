@@ -1,0 +1,341 @@
+{
+  "dataset": {
+    "signs": 98,
+    "clips": {
+      "train": 1468,
+      "val": 376,
+      "test": 1240
+    },
+    "signers": {
+      "train": 32,
+      "val": 5,
+      "test": 11
+    },
+    "clips_not_extracted": 0,
+    "clips_without_any_hand": 3,
+    "median_frames": 71.0
+  },
+  "chance_top1": 0.01020408163265306,
+  "linear_probe": {
+    "model": "linear_probe",
+    "C": 1.0,
+    "val_top1": 0.5797872340425532,
+    "test": {
+      "top1": 0.535483870967742,
+      "top5": 0.7846774193548387,
+      "mean_per_sign_top1": 0.5390701760224569
+    }
+  },
+  "runs": [
+    {
+      "model": "pose_transformer",
+      "seed": 11,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 79,
+      "val_top1": 0.8962765957446809,
+      "test": {
+        "top1": 0.8145161290322581,
+        "top5": 0.9483870967741935,
+        "mean_per_sign_top1": 0.8178775156416213
+      }
+    },
+    {
+      "model": "bigru",
+      "seed": 11,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 58,
+      "val_top1": 0.8829787234042553,
+      "test": {
+        "top1": 0.8064516129032258,
+        "top5": 0.9459677419354838,
+        "mean_per_sign_top1": 0.8097983374168848
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 12,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 81,
+      "val_top1": 0.8829787234042553,
+      "test": {
+        "top1": 0.839516129032258,
+        "top5": 0.95,
+        "mean_per_sign_top1": 0.8424316629748803
+      }
+    },
+    {
+      "model": "bigru",
+      "seed": 12,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 68,
+      "val_top1": 0.8803191489361702,
+      "test": {
+        "top1": 0.817741935483871,
+        "top5": 0.9443548387096774,
+        "mean_per_sign_top1": 0.8220585262076858
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 13,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 65,
+      "val_top1": 0.8803191489361702,
+      "test": {
+        "top1": 0.8145161290322581,
+        "top5": 0.9459677419354838,
+        "mean_per_sign_top1": 0.8185164625290677
+      }
+    },
+    {
+      "model": "bigru",
+      "seed": 13,
+      "fraction": 1.0,
+      "train_clips": 1468,
+      "best_epoch": 46,
+      "val_top1": 0.8829787234042553,
+      "test": {
+        "top1": 0.8016129032258065,
+        "top5": 0.9387096774193548,
+        "mean_per_sign_top1": 0.8044475782320922
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 11,
+      "fraction": 0.1,
+      "train_clips": 157,
+      "best_epoch": 412,
+      "val_top1": 0.35904255319148937,
+      "test": {
+        "top1": 0.3411290322580645,
+        "top5": 0.5838709677419355,
+        "mean_per_sign_top1": 0.34879756847794063
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 12,
+      "fraction": 0.1,
+      "train_clips": 157,
+      "best_epoch": 808,
+      "val_top1": 0.4228723404255319,
+      "test": {
+        "top1": 0.36129032258064514,
+        "top5": 0.632258064516129,
+        "mean_per_sign_top1": 0.3638629902510455
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 13,
+      "fraction": 0.1,
+      "train_clips": 157,
+      "best_epoch": 453,
+      "val_top1": 0.3484042553191489,
+      "test": {
+        "top1": 0.34919354838709676,
+        "top5": 0.5919354838709677,
+        "mean_per_sign_top1": 0.35909739270333507
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 11,
+      "fraction": 0.25,
+      "train_clips": 388,
+      "best_epoch": 319,
+      "val_top1": 0.6968085106382979,
+      "test": {
+        "top1": 0.617741935483871,
+        "top5": 0.842741935483871,
+        "mean_per_sign_top1": 0.6215776370488255
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 12,
+      "fraction": 0.25,
+      "train_clips": 388,
+      "best_epoch": 313,
+      "val_top1": 0.6941489361702128,
+      "test": {
+        "top1": 0.614516129032258,
+        "top5": 0.8290322580645161,
+        "mean_per_sign_top1": 0.6144577811144438
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 13,
+      "fraction": 0.25,
+      "train_clips": 388,
+      "best_epoch": 183,
+      "val_top1": 0.675531914893617,
+      "test": {
+        "top1": 0.6024193548387097,
+        "top5": 0.8161290322580645,
+        "mean_per_sign_top1": 0.6038590136354243
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 11,
+      "fraction": 0.5,
+      "train_clips": 749,
+      "best_epoch": 126,
+      "val_top1": 0.7898936170212766,
+      "test": {
+        "top1": 0.7354838709677419,
+        "top5": 0.9169354838709678,
+        "mean_per_sign_top1": 0.7402053328824038
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 12,
+      "fraction": 0.5,
+      "train_clips": 749,
+      "best_epoch": 133,
+      "val_top1": 0.8138297872340425,
+      "test": {
+        "top1": 0.7443548387096774,
+        "top5": 0.9120967741935484,
+        "mean_per_sign_top1": 0.7470264479418143
+      }
+    },
+    {
+      "model": "pose_transformer",
+      "seed": 13,
+      "fraction": 0.5,
+      "train_clips": 749,
+      "best_epoch": 265,
+      "val_top1": 0.8058510638297872,
+      "test": {
+        "top1": 0.7548387096774194,
+        "top5": 0.907258064516129,
+        "mean_per_sign_top1": 0.7576512373181041
+      }
+    }
+  ],
+  "transformer_by_signer": {
+    "signers": [
+      {
+        "rank": 1,
+        "clips": 125,
+        "top1": 0.7013333333333334
+      },
+      {
+        "rank": 2,
+        "clips": 101,
+        "top1": 0.7392739273927392
+      },
+      {
+        "rank": 3,
+        "clips": 107,
+        "top1": 0.7663551401869159
+      },
+      {
+        "rank": 4,
+        "clips": 101,
+        "top1": 0.7854785478547855
+      },
+      {
+        "rank": 5,
+        "clips": 122,
+        "top1": 0.7923497267759562
+      },
+      {
+        "rank": 6,
+        "clips": 112,
+        "top1": 0.7946428571428571
+      },
+      {
+        "rank": 7,
+        "clips": 130,
+        "top1": 0.8666666666666666
+      },
+      {
+        "rank": 8,
+        "clips": 102,
+        "top1": 0.8725490196078431
+      },
+      {
+        "rank": 9,
+        "clips": 122,
+        "top1": 0.8770491803278689
+      },
+      {
+        "rank": 10,
+        "clips": 115,
+        "top1": 0.8985507246376813
+      },
+      {
+        "rank": 11,
+        "clips": 103,
+        "top1": 0.9611650485436893
+      }
+    ],
+    "interval_95": [
+      0.7796649104741848,
+      0.8638351785334805
+    ]
+  },
+  "transformer_most_mixed_up": [
+    {
+      "sign": "city",
+      "read_as": "paint",
+      "times_in_3_runs": 12
+    },
+    {
+      "sign": "school",
+      "read_as": "paper",
+      "times_in_3_runs": 11
+    },
+    {
+      "sign": "last",
+      "read_as": "thin",
+      "times_in_3_runs": 10
+    },
+    {
+      "sign": "cool",
+      "read_as": "apple",
+      "times_in_3_runs": 9
+    },
+    {
+      "sign": "walk",
+      "read_as": "clothes",
+      "times_in_3_runs": 8
+    },
+    {
+      "sign": "cousin",
+      "read_as": "bed",
+      "times_in_3_runs": 7
+    },
+    {
+      "sign": "who",
+      "read_as": "orange",
+      "times_in_3_runs": 6
+    },
+    {
+      "sign": "basketball",
+      "read_as": "finish",
+      "times_in_3_runs": 6
+    },
+    {
+      "sign": "blue",
+      "read_as": "bed",
+      "times_in_3_runs": 6
+    },
+    {
+      "sign": "medicine",
+      "read_as": "school",
+      "times_in_3_runs": 5
+    }
+  ]
+}
