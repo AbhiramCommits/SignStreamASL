@@ -252,6 +252,10 @@ class MediaPipeExtractor:
             min_tracking_confidence=min_tracking_confidence,
         )
 
+    def reset(self) -> None:
+        """Forget the previous video, so that its tracking does not leak into the next."""
+        self._holistic.reset()
+
     def close(self) -> None:
         """Release MediaPipe resources."""
         self._holistic.close()
@@ -285,7 +289,11 @@ class MediaPipeExtractor:
                 dtype=np.float32,
             )
             pose = source[list(POSE_MEDIAPIPE_INDICES)]
-        return np.concatenate([left, right, pose], axis=0).astype(np.float32)
+        landmarks = np.concatenate([left, right, pose], axis=0).astype(np.float32)
+        # MediaPipe divides x by the width and y by the height. Use the width for
+        # both, so that the shape of the body does not depend on the video's.
+        landmarks[:, 1] *= frame_bgr.shape[0] / frame_bgr.shape[1]
+        return landmarks
 
     def extract(
         self,
@@ -311,6 +319,7 @@ class MediaPipeExtractor:
         path = Path(video_path)
         if not path.exists():
             raise FileNotFoundError(f"Video not found: {path}")
+        self.reset()
         capture = self._cv2.VideoCapture(str(path))
         fps = valid_fps(capture.get(self._cv2.CAP_PROP_FPS))
         frames: list[np.ndarray] = []
