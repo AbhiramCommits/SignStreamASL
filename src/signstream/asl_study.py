@@ -141,7 +141,9 @@ def train_network(
     clips, records, ids = data
     train = SignClipDataset(clips, records, ids["train"], target_len=SEQ_LEN, augment=True)
     picked = _stratified_subset(train.labels, fraction, seed)
-    x_val, y_val = _tensors(SignClipDataset(clips, records, ids["val"]), list(range(len(ids["val"]))))
+    x_val, y_val = _tensors(
+        SignClipDataset(clips, records, ids["val"]), list(range(len(ids["val"])))
+    )
     epochs = round(max_epochs * len(ids["train"]) / len(picked))
     patience = round(PATIENCE * epochs / max_epochs)
     config = dataclasses.replace(ModelConfig(), num_classes=classes, dropout=0.3)
@@ -186,11 +188,14 @@ def train_network(
     }
 
 
-def train_probe(data: tuple[np.ndarray, list[dict[str, Any]], dict[str, list[str]]]) -> dict[str, Any]:
+def train_probe(
+    data: tuple[np.ndarray, list[dict[str, Any]], dict[str, list[str]]],
+) -> dict[str, Any]:
     """Logistic regression on per-clip averages, with its strength chosen on validation."""
     clips, records, ids = data
     parts = {
-        s: _tensors(SignClipDataset(clips, records, ids[s]), list(range(len(ids[s])))) for s in SPLITS
+        s: _tensors(SignClipDataset(clips, records, ids[s]), list(range(len(ids[s]))))
+        for s in SPLITS
     }
     assert pooled_features(parts["val"][0]).shape[1] == 427
     best: dict[str, Any] = {"val_top1": -1.0}
